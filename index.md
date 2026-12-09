@@ -1,5 +1,5 @@
 ---
-title: CatalyST
+title: Home
 nav_order: 1
 has_children: false
 nav_exclude: false
@@ -8,20 +8,22 @@ published: true
 
 # CatalyST
 
-CatalyST is a [Geovation](https://geovation.uk/) project to provide geospatial 'Startup in a box' examples and tools for use by the geospatial startup community. It is a project being delivered by the Tech Team at Geovation.
+**CatalyST** is the developer and data portal from the [Geovation Tech Team](https://geovation.uk/tech-and-data/tech-team/).
 
-As a tech team we have considered what we get asked the most, and how we can document the work we do so that it can provide benefit to the widest group of people.
+It's our slightly nerdy double pun: a **Catalyst** for **St**artups, and the home of our **Cata-list** dataset directory.
 
-Geovation is an Ordnance Survey (OS) initiative, and together with HM Land Registry (HMLR) offers an award-winning Accelerator Programme. The content in these pages will likely feature OS and HMLR data and services, but not exclusively. We are interested in high value datasets for our community, and we would like to create tools that help startups make best use of these to enable geospatial innovation.
+Geovation is run by [Ordnance Survey](https://www.ordnancesurvey.co.uk/) (OS) in partnership with [HM Land Registry](https://www.gov.uk/government/organisations/land-registry) (HMLR), the [Department for Environment, Food and Rural Affairs](https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs) (Defra), the [Natural Environment Research Council](https://www.ukri.org/councils/nerc/) (NERC), and the [Satellite Applications Catapult](https://sa.catapult.org.uk/) (SAC). We help founders build products on location, land, environmental, and property data.
 
-## You tell us
+[Book a tech clinic](https://outlook.office.com/book/TechClinics@OrdnanceSurvey.onmicrosoft.com/?ismsaljsauthenabled){: .btn .btn-primary .mr-2 }
+[Browse data directory (Catalist)]({{ site.baseurl }}/catalist/){: .btn }
 
-What would you most like on your startup journey? We are always in contact with the community
+{% include portal_grid.html %}
 
-## Deployment and cloud services
+## What the tech team does
 
-In the tools and guides within this project we provide specific examples for startups as to how to deploy CatalyST tools to cloud infrastructure. We have focussed on providing examples that work on Azure, and AWS cloud services.
+We help founders build working geospatial products:
 
-This is by no means comprehensive, but [it is estimated](https://www.srgresearch.com/articles/cloud-market-jumped-to-330-billion-in-2024-genai-is-now-driving-half-of-the-growth) that those two cloud companies cover over half the cloud infrastructure market.
-
-If you would like to see, or contribute, examples from other providers feel free to get in touch.
+1. **Tech clinics**: Free 30-minute 1:1 sessions on data, architecture, and code.
+2. **Proofs of concept**: Collaborative experiments with startups to test innovative ideas and new data combinations.
+3. **Data access**: Connecting you to datasets from Ordnance Survey, HM Land Registry, and government partners.
+4. **Independent advice**: We don't sell software or push vendor partnerships. We help you choose the simplest, most sustainable stack for your product.

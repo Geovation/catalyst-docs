@@ -1,0 +1,101 @@
+---
+title: Startup tech handbook
+nav_order: 3
+has_children: false
+published: true
+---
+
+# Startup tech handbook
+
+The technical starting point for founders joining our accelerator cohorts and ecosystem community.
+
+{: .note }
+
+> Need help? [Book a 30-minute tech clinic](https://outlook.office.com/book/TechClinics@OrdnanceSurvey.onmicrosoft.com/?ismsaljsauthenabled).
+
+## Key links
+
+| Resource                  | Purpose                                           | Link                                                                                                             |
+| :------------------------ | :------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------- |
+| **Tech clinics**          | 30-min 1:1 with Geovation developers              | [Book a clinic](https://outlook.office.com/book/TechClinics@OrdnanceSurvey.onmicrosoft.com/?ismsaljsauthenabled) |
+| **Ellipsis Drive**        | Sample OS data & HMLR boundary parcels            | [Ellipsis Drive](https://ellipsis-drive.com/)                                                                    |
+| **OS Data Hub**           | Portal for OS open and premium data APIs          | [osdatahub.os.uk](https://osdatahub.os.uk/)                                                                      |
+| **OS documentation**      | Official technical documentation                  | [docs.os.uk/welcome](https://docs.os.uk/welcome)                                                                 |
+| **OS NGD**                | National Geographic Database specifications       | [docs.os.uk/osngd](https://docs.os.uk/osngd)                                                                     |
+| **OS NGD data viewer**    | Map viewer for NGD layers & schemas               | [ArcGIS NGD viewer](https://experience.arcgis.com/experience/88055eb5644e4d7aac88479c3f3e0a42/)                  |
+| **More than maps**        | Projections, coordinate systems, address matching | [docs.os.uk/more-than-maps](https://docs.os.uk/more-than-maps)                                                   |
+| **HM Land Registry**      | Land Registry data portal (open and paid data)    | [use-land-property-data.service.gov.uk](https://use-land-property-data.service.gov.uk/)                          |
+| **Earth Observation Hub** | Satellite imagery and APIs (NERC & SAC)           | [eodatahub.org.uk](https://eodatahub.org.uk/)                                                                    |
+| **National Data Library** | Government data portal including Defra registers  | [data.gov.uk](https://www.data.gov.uk/)                                                                          |
+| **Code examples labs**    | Sample scripts for OS NGD and spatial APIs        | [Geovation GitHub](https://github.com/Geovation/code_examples_labs)                                              |
+| **Catalist**              | Directory of 100+ geospatial & property datasets  | [Catalist directory]({{ site.baseurl }}/catalist/)                                                               |
+| **Startup glossary**      | Plain-English geospatial & property definitions   | [Startup glossary]({{ site.baseurl }}/glossary/)                                                                 |
+
+## 1. Working with the tech team
+
+- **Tech clinics**: Free 30-minute 1:1 sessions. Choose **Any developer** for the quickest availability, or pick a specific team member.
+- **Collaborative proofs of concept (POCs)**: We team up with cohort startups on quick experiments to test tricky data combinations and prototype new ideas.
+- **Technology-agnostic**: We don't sell software or push products—we just recommend whatever solves your problem best, whether open source or commercial.
+- **Preparation**: Bring a specific question, a rough sketch of your data flow, or a repo link so we can jump straight in.
+- **Tech stack**: See [technologies we know and love]({{ site.baseurl }}/tech-team/#technologies-we-know-and-love) (PostGIS, DuckDB, QGIS, vector tiles, MapLibre, GeoPandas, GeoDjango, Node.js).
+
+## 2. Core data access
+
+### Ellipsis Drive
+
+Used for data discovery and testing sample areas under developer licences:
+
+- **20 15km x 15km grids**: High-density Ordnance Survey (OS) data extracts across England, Scotland, and Wales.
+- **HM Land Registry (HMLR) National Polygon Service**: Registered title boundary parcels.
+- **Geovation Exploration Licence (GEL)**: A developer licence that lets community members explore and prototype with partner data for free.
+- **Prototyping first**: These extracts are for building and testing your MVP. When you're ready for production, you'll connect directly to the [OS Data Hub](https://osdatahub.os.uk/) or a partner reseller.
+- Drop the Tech Team a line for OS sample access; reach out to **Caroline** and the Tech Team for HMLR polygon access.
+
+### Partners & portals
+
+- **Ordnance Survey (OS)**: Access APIs (Vector Tiles, Features, Places, Downloads) at [OS Data Hub](https://osdatahub.os.uk/). Check out [More than maps](https://docs.os.uk/more-than-maps) for guides on coordinate systems and address matching.
+- **HM Land Registry (HMLR)**: Access boundary polygons and Price Paid Data at [use-land-property-data.service.gov.uk](https://use-land-property-data.service.gov.uk/). **Tip:** use the Unique Property Reference Number (UPRN) as your spine to reliably join titles, addresses, and planning records.
+- **Defra, NERC & SAC**: Satellite optical and radar imagery via the [Earth Observation Data Hub](https://eodatahub.org.uk/) and flood/environmental data via [data.gov.uk](https://data.gov.uk/).
+- **Code examples**: Starter scripts in the [Geovation code examples labs](https://github.com/Geovation/code_examples_labs).
+
+## 3. Tech foundations checklist
+
+1. **Basemap**: Default to vector tiles for web apps. See our [basemaps guide]({{ site.baseurl }}/basemaps/).
+2. **Database**: Go with PostgreSQL and PostGIS. Store data in British National Grid (`EPSG:27700`) in metres for UK area and distance calculations, or WGS84 (`EPSG:4326`) and Web Mercator (`EPSG:3857`) for web maps.
+3. **Cloud credits**: Chat with us about AWS Activate and Microsoft for Startups partner perks.
+
+## 4. Architecture and stack choices
+
+Common trade-offs we talk through in technical clinics:
+
+### Monolith vs serverless for early MVPs
+
+Start with the simplest setup that works. A single lightweight API service (such as Python with FastAPI or Node.js with Express) connected to a PostgreSQL/PostGIS database is almost always faster to build, test, and debug than a web of serverless functions. Add serverless tasks only when you genuinely have background jobs or spiky processing workloads.
+
+### When to call APIs vs download bulk data
+
+- **Use transactional APIs** (like OS Places or OS NGD Features) when users trigger individual lookups or map pans. It keeps local storage down and ensures data is always fresh.
+- **Use bulk data downloads** (like HMLR Price Paid Data or ONS boundary GeoPackages) when you need to run spatial joins across thousands of properties, batch-geocode portfolio files, or calculate nationwide stats.
+
+### Safely replacing or retiring legacy APIs
+
+When simplifying or consolidating your backend:
+
+1. **Reuse verified SQL**: Lift and shift your existing database queries rather than rewriting them from scratch.
+2. **Preserve the response schema**: Keep field names and JSON structures identical so your frontend or mobile app doesn't skip a beat.
+3. **Check data parity**: Compare outputs from the old and new endpoints side by side across a realistic sample of records.
+4. **Disable before deleting**: Point traffic to the new service and temporarily turn off the old infrastructure for a few days to verify that nothing breaks.
+5. **Clean up thoroughly**: Once you're confident, delete retired databases, serverless functions, and storage buckets so you're not paying for idle cloud resources.
+
+## 5. AI-assisted development
+
+AI coding assistants can speed up development, but clinics frequently uncover two common traps:
+
+- **Interface bloat**: AI-generated frontends tend to show every available data field, badge, and chart at once. Keep screens focused on what users actually need to get their immediate job done.
+- **Spatial query gotchas**: AI models often forget spatial indexes (`GIST`), mix up coordinate order (`lat, lon` versus `lon, lat`), or calculate distances in degrees (`EPSG:4326`) instead of metres (`EPSG:27700`). Review spatial queries carefully or bring them to a clinic so we can check your indexing.
+
+## 6. Security and GitHub hygiene
+
+- **Keep two organisation owners**: Make sure at least two co-founders or tech leads have Owner access on your GitHub org so you don't get locked out if someone is away.
+- **Back up 2FA recovery codes**: Store recovery codes in your team password manager—phones get replaced, dropped, or lost more often than you'd think.
+- **Lock down API keys**: Restrict production keys by domain referer or IP in the OS Data Hub and cloud dashboards so they can't be reused elsewhere if exposed.

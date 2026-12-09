@@ -1,0 +1,475 @@
+// Geovation custom styles for CatalyST
+// All colors driven by variables defined in _sass/custom/setup.scss and theme variables
+
+// Typography refinement
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Active navigation highlight in Geovation teal
+.nav-list-item.active > .nav-list-link {
+  color: $link-color !important;
+  font-weight: 600;
+  border-left: 3px solid $link-color;
+  padding-left: calc(0.75rem - 3px);
+  background-color: $feedback-color;
+}
+
+// Site title banner
+.site-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: $body-heading-color;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23008272' d='M16 2C10.48 2 6 6.48 6 12c0 7.2 10 18 10 18s10-10.8 10-18c0-5.52-4.48-10-10-10zm0 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+}
+
+// Top Aux Links
+.aux-nav-list {
+  align-items: center;
+}
+
+.aux-nav-list-item a {
+  font-weight: 500;
+  color: $link-color;
+}
+
+// Portal Action Cards
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  background-color: $body-background-color;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  text-decoration: none;
+  transition: border-color $transition-duration ease, box-shadow $transition-duration ease, transform $transition-duration ease;
+  color: inherit !important;
+
+  &:hover {
+    border-color: $link-color;
+    box-shadow: 0 6px 16px rgba($link-color, 0.12);
+    transform: translateY(-2px);
+    text-decoration: none;
+
+    h3 {
+      color: $link-color;
+    }
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.35rem;
+    font-size: 1.05rem;
+    color: $body-heading-color;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color $transition-duration ease;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: $search-result-preview-color;
+    line-height: 1.5;
+  }
+}
+
+// Pill badges
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+
+  &.badge-teal {
+    background-color: $geovation-teal-tint;
+    color: $geovation-teal-dark;
+  }
+
+  &.badge-blue {
+    background-color: $geovation-support-blue-tint;
+    color: $geovation-support-blue-dark;
+  }
+
+  &.badge-amber {
+    background-color: $geovation-amber-tint;
+    color: $geovation-amber-dark;
+  }
+}
+
+// Headings: Smooth scroll margin for deep linking and anchor jumps
+.main-content {
+  h2,
+  h3,
+  h4 {
+    scroll-margin-top: 4.5rem;
+  }
+
+  // Heading anchor icon styling
+  .anchor-heading {
+    color: $link-color;
+    opacity: 0;
+    transition: opacity $transition-duration ease;
+
+    &:focus,
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  h1:hover .anchor-heading,
+  h2:hover .anchor-heading,
+  h3:hover .anchor-heading,
+  h4:hover .anchor-heading {
+    opacity: 0.65;
+  }
+}
+
+// Tables: Clean presentation for data directories and catalogs
+.table-wrapper {
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  box-shadow: none;
+  max-height: 70vh;
+
+  table {
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background-color: $sidebar-color;
+      color: $body-heading-color;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-bottom: 2px solid $border-color;
+      white-space: nowrap;
+    }
+
+    td {
+      font-size: 0.875rem;
+      border-bottom: 1px solid $geovation-border-light;
+      vertical-align: middle;
+
+      // In-page dataset anchor link in table column 1
+      a[href^="#"] {
+        font-weight: 600;
+        color: $link-color;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      // External data and docs action links in table
+      a[href^="http"] {
+        display: inline-block;
+        padding: 0.18rem 0.5rem;
+        font-size: 0.78rem;
+        font-weight: 500;
+        border-radius: $border-radius;
+        text-decoration: none;
+        background-color: $geovation-teal-light;
+        color: $geovation-teal-dark;
+        border: 1px solid rgba($geovation-teal, 0.2);
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+          background-color: darken($geovation-teal-light, 3%);
+          border-color: $geovation-teal;
+          text-decoration: none;
+        }
+      }
+    }
+
+    tr:hover td {
+      background-color: $geovation-surface-hover;
+    }
+  }
+}
+
+// Catalist dataset metadata cards
+.main-content {
+  ul:has(> li > strong) {
+    list-style: none;
+    padding: 0.85rem 1.25rem;
+    margin: 0.75rem 0 2rem;
+    background-color: $sidebar-color;
+    border: 1px solid $border-color;
+    border-left: 3px solid $geovation-teal;
+    border-radius: $border-radius;
+    font-size: 0.875rem;
+
+    li {
+      padding: 0.25rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+      border-bottom: 1px dashed $geovation-border-light;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      strong {
+        min-width: 10rem;
+        color: $body-heading-color;
+        font-weight: 600;
+      }
+
+      a {
+        font-weight: 500;
+        color: $link-color;
+      }
+    }
+  }
+}
+
+// Callouts with high-contrast, pop-out styling
+.callout,
+blockquote.note,
+p.note,
+blockquote.important,
+p.important,
+blockquote.warning,
+p.warning,
+blockquote.highlight,
+p.highlight {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 0.85rem 1.15rem;
+  border-radius: $border-radius;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+  p {
+    margin: 0.25rem 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+blockquote.note,
+p.note {
+  background-color: $geovation-teal-light !important;
+  border: 1px solid rgba($geovation-teal, 0.25) !important;
+  border-left: 4px solid $geovation-teal !important;
+  color: $geovation-slate-body !important;
+}
+
+blockquote.important,
+p.important {
+  background-color: $geovation-support-blue-tint !important;
+  border: 1px solid rgba($geovation-support-blue, 0.25) !important;
+  border-left: 4px solid $geovation-support-blue !important;
+  color: $geovation-slate-body !important;
+}
+
+blockquote.warning,
+p.warning {
+  background-color: $geovation-amber-tint !important;
+  border: 1px solid rgba($geovation-amber-dark, 0.25) !important;
+  border-left: 4px solid $geovation-amber-dark !important;
+  color: $geovation-slate-body !important;
+}
+
+// Code blocks and syntax highlighting
+div.highlighter-rouge,
+figure.highlight {
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  overflow: hidden;
+  margin: 1.25rem 0;
+}
+
+// Helpful repository cards
+.repo-card {
+  margin: 1.25rem 0;
+  padding: 1.1rem 1.25rem;
+  background-color: $body-background-color;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  transition: border-color $transition-duration ease, box-shadow $transition-duration ease, transform $transition-duration ease;
+
+  &:hover {
+    border-color: $link-color;
+    box-shadow: 0 4px 12px rgba($link-color, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .repo-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    .repo-card-icon {
+      color: $link-color;
+      flex-shrink: 0;
+    }
+
+    .repo-card-link {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: $link-color;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .repo-card-desc {
+    margin: 0.45rem 0 0 0;
+    font-size: 0.875rem;
+    color: $body-text-color;
+    line-height: 1.5;
+  }
+
+  .repo-card-details {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed $geovation-border-light;
+    font-size: 0.8rem;
+    color: $search-result-preview-color;
+    line-height: 1.45;
+  }
+}
+
+// Code snippets with title, description, and copyable code
+.code-snippet {
+  margin: 1.25rem 0;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background-color: $sidebar-color;
+  overflow: hidden;
+
+  .code-snippet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.9rem;
+    background-color: darken($sidebar-color, 2%);
+    border-bottom: 1px solid $border-color;
+
+    .code-snippet-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: $body-heading-color;
+    }
+
+    .code-snippet-lang {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $search-result-preview-color;
+    }
+  }
+
+  .code-snippet-desc {
+    padding: 0.65rem 0.9rem 0;
+    margin: 0;
+    font-size: 0.85rem;
+    color: $search-result-preview-color;
+    line-height: 1.45;
+  }
+
+  .highlighter-rouge {
+    margin: 0.5rem 0 0;
+    border: none;
+    border-radius: 0;
+    border-top: 1px solid $border-color;
+  }
+}
+
+// Keyboard shortcuts (Cmd + K, etc.)
+kbd {
+  display: inline-block;
+  padding: 0.15em 0.45em;
+  font-size: 0.75em;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1;
+  color: $body-heading-color;
+  background-color: $sidebar-color;
+  border: 1px solid $border-color;
+  border-radius: 3px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+// Mermaid diagrams
+.mermaid,
+pre.language-mermaid,
+div:has(> svg[id^="mermaid-"]) {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: center;
+  background-color: $sidebar-color;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  padding: 1.25rem 1rem;
+}
+
+// Responsive video embeds
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 1.5rem 0;
+  border-radius: $border-radius;
+  border: 1px solid $border-color;
+  background-color: #000000;
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+

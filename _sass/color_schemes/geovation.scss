@@ -1,0 +1,22 @@
+// Geovation color scheme for Just the Docs
+$color-scheme: light;
+
+// Base & Typography
+$body-background-color: $geovation-surface-white;
+$body-heading-color: $geovation-slate-dark;
+$body-text-color: $geovation-slate-body;
+
+// Geovation Brand Accents
+$link-color: $geovation-teal;
+$nav-child-link-color: $geovation-slate-muted;
+$sidebar-color: $geovation-surface-light;
+$base-button-color: $geovation-teal-light;
+$btn-primary-color: $geovation-teal;
+$code-background-color: $geovation-surface-light;
+$feedback-color: $geovation-teal-light;
+$table-background-color: $geovation-surface-white;
+$search-background-color: $geovation-surface-white;
+$search-result-preview-color: $geovation-slate-muted;
+$border-color: $geovation-border;
+
+@import "./vendor/accessible-pygments/github-light";

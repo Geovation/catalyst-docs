@@ -1,0 +1,12 @@
+<div class="code-snippet">
+  <div class="code-snippet-header">
+    <span class="code-snippet-title">{{ include.title }}</span>
+    {% if include.lang %}
+    <span class="code-snippet-lang">{{ include.lang }}</span>
+    {% endif %}
+  </div>
+  {% if include.description %}
+  <p class="code-snippet-desc">{{ include.description }}</p>
+  {% endif %}
+  <div class="language-{{ include.lang | default: 'bash' }} highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{{ include.code | strip }}</code></pre></div></div>
+</div>

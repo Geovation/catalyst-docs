@@ -1,9 +1,53 @@
 ---
-title: Desktop GIS
+title: Desktop GIS and tools
+parent: Tools and guides
+nav_order: 4
+has_children: false
 published: true
-nav_order: 3
-has_children: true
 ---
 
-# Desktop GIS
+# Desktop GIS and data tools
 
+Before writing a line of backend code, desktop GIS tools like [QGIS](https://qgis.org/) and command-line utilities like GDAL/OGR are often the fastest way to sanity-check spatial data.
+
+## QGIS quickstart
+
+[QGIS](https://qgis.org/) is the open-source industry standard desktop GIS.
+
+- **Sanity check data:** Drag and drop GeoJSON, Shapefiles, or GeoPackages to verify real-world alignment.
+- **Inspect schemas:** Review column names, data types, and null counts before designing database tables.
+- **Reproject:** Convert layers between British National Grid (`EPSG:27700`) in metres and Web Mercator (`EPSG:3857`).
+
+## Command-line one-liners: GDAL and OGR
+
+{% include code_snippet.html
+  title="Convert Shapefile to GeoPackage"
+  description="Convert a legacy Shapefile into a modern single-file SQLite GeoPackage container."
+  lang="bash"
+  code="ogr2ogr -f GPKG output.gpkg input.shp"
+%}
+
+{% include code_snippet.html
+  title="Reproject British National Grid to WGS84 GeoJSON"
+  description="Convert an EPSG:27700 GeoPackage layer into WGS84 (EPSG:4326) GeoJSON for web apps."
+  lang="bash"
+  code="ogr2ogr -f GeoJSON -s_srs EPSG:27700 -t_srs EPSG:4326 web_data.geojson input.gpkg my_layer"
+%}
+
+{% include code_snippet.html
+  title="Inspect spatial metadata and CRS"
+  description="Print layer summary, feature count, geometry type, and coordinate reference system without loading all rows."
+  lang="bash"
+  code="ogrinfo -so input.gpkg my_layer"
+%}
+
+{% include code_snippet.html
+  title="Stream spatial file into PostGIS"
+  description="Load a GeoJSON or GeoPackage directly into a remote PostgreSQL/PostGIS database table."
+  lang="bash"
+  code="ogr2ogr -f 'PostgreSQL' PG:'host=db.example.com dbname=mydb user=myuser password=mypass' input.geojson -nln my_table -lco GEOMETRY_NAME=geom -lco FID=id -overwrite"
+%}
+
+## Need help with data prep?
+
+Stuck converting awkward formats or designing a data pipeline into PostGIS? [Book a 30-minute tech clinic]({{ site.baseurl }}/tech-team/) with us.

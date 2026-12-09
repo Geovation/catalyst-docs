@@ -1,0 +1,95 @@
+---
+title: Working with the tech team
+nav_order: 4
+has_children: false
+published: true
+---
+
+# Working with the Geovation tech team
+
+We're here to help you turn ideas into working geospatial software. We're developers and data folks who work alongside founders every day, tackling technical problems and exploring what's possible with location data.
+
+[👉 Book a 30-minute tech clinic](https://outlook.office.com/book/TechClinics@OrdnanceSurvey.onmicrosoft.com/?ismsaljsauthenabled){: .btn .btn-primary }
+
+## How we work
+
+### Tech clinics
+
+Tech clinics are free 30-minute 1:1 sessions with someone on the team. They're an informal sounding board for whatever you're wrestling with right now:
+
+- **Any developer**: Best availability. Pick this when you want a quick second opinion or need to get unstuck.
+- **Specific developer**: Pick an individual if you're following up on an ongoing thread or want specialist input.
+
+What founders bring:
+
+- A specific question or roadblock
+- A user workflow or architecture sketch
+- A prototype or code repo to walk through
+
+What founders leave with:
+
+- Shortcuts to the right datasets from our partners
+- Straight answers on technical feasibility and spatial architecture
+- Clear next steps, plus pointers to relevant open-source tools or contacts
+
+### Collaborative proofs of concept
+
+Beyond one-off clinics, we work with cohort startups on short, focused proofs of concept.
+
+These are collaborative experiments to tackle an innovative technical question—like joining unexpected datasets, testing new spatial APIs, or prototyping a tricky data pipeline. We can use our [example workflows]({{ site.baseurl }}/patterns/) as practical starting points.
+
+Working together gives you a working prototype with less risk, and gives us real-world insight into where location data tools need to evolve. If you have an idea for a POC, bring it to a clinic.
+
+### Independent and technology-agnostic
+
+We don't sell software and we don't have vendor quotas. Whether an open-source library, an off-the-shelf API, or a simple flat file is the right answer, that's what we'll point you toward. Our goal is to help you build something that works, makes sense, and won't cost a fortune to run.
+
+## What we help with
+
+- **OS and HMLR shortcuts**: Quickly identifying the right datasets across Ordnance Survey and HM Land Registry.
+- **Geospatial learning curves**: Flattening steep learning curves around coordinate reference systems, spatial indexes, and topological networks.
+- **Spatial databases**: Schema design, performance, coordinate transformations, and spatial queries in PostGIS and DuckDB.
+- **Web maps and basemaps**: Wiring up web technologies or vector tiles in your frontend.
+- **API integration**: Working with OS APIs, handling rate limits, and caching strategies.
+- **Cloud & hosting**: Deployment advice for AWS, Azure, and Docker setups.
+- **Industry connections**: Introducing founders to technical leads and domain specialists inside OS, Land Registry, and government departments.
+
+## Technologies we know and love
+
+Come to us with questions on any of these:
+
+### Geospatial
+
+- **PostgreSQL / PostGIS**: Spatial schemas, indexing, and spatial queries.
+- **QGIS**: Data sanity checks, inspecting geometries, prototyping styles, and testing Web Map Service (WMS) and Web Feature Service (WFS) feeds.
+- **DuckDB**: Fast, in-process spatial SQL on local GeoJSON, Shapefiles, and Parquet.
+- **Vector tiles**: High-performance client-side map rendering and serverless tile archives.
+- **MapLibre (MapLibre GL JS / Native)**: Open-source vector mapping for web and mobile.
+- **GeoPandas**: Python spatial data wrangling, joins, and analysis.
+- **GeoDjango**: Spatial web apps and ORM models.
+- **GDAL / OGR (Geospatial Data Abstraction Library)**: Command-line format conversion, reprojection, and clipping.
+
+### Underlying tech
+
+- **Node.js & TypeScript**: REST and GraphQL APIs, frontend apps (React, Vue, Next.js), and Turf.js.
+- **Python**: APIs with FastAPI, Flask, or Django, plus automated data pipelines.
+- **SQL & relational modeling**: Clean data schemas, and indexing
+- **Cloud hosting**: Practical architectures on AWS and Azure.
+
+## Getting the most from your clinic
+
+You don't need a polished pitch deck—rough and honest is much better. Before jumping on the call, take five minutes to consider:
+
+1. **What outcome are you aiming for?** What specific user action or calculation should work by the end of the week?
+2. **What have you already built or tried?** Share the current code, API calls, or queries you've tested.
+3. **What is your current tech stack?** Language, framework, database, and cloud platform.
+4. **What specifically is failing or blocking you?** An unexpected error code, incorrect property matches, slow spatial queries, or API pricing uncertainty.
+5. **What would a successful outcome look like?** A validated database schema, an unblocked API integration, or an agreed architectural direction.
+
+{: .note }
+> **How we help**: Think of us as technical sounding boards and co-pilots rather than an outsourced dev agency. We review code, answer data queries, help debug gnarly problems, and build proofs of concept alongside you.
+
+## Where to find us
+
+- **In person**: At the [Geovation Hub](https://geovation.uk/) in Sutton Yard, Clerkenwell, London.
+- **Online**: Book via our [tech clinics calendar](https://outlook.office.com/book/TechClinics@OrdnanceSurvey.onmicrosoft.com/?ismsaljsauthenabled) or catch us in the Geovation Slack.

@@ -1,5 +1,138 @@
-# Catalyst
+# CatalyST docs
 
-Front-end GitHub pages site for Catalyst documentation and content.
+The developer and data portal created by the [Geovation](https://geovation.uk/) Tech Team for geospatial, environmental, and PropTech startups.
 
+- **Live site:** [https://geovation.github.io/catalyst-docs/](https://geovation.github.io/catalyst-docs/)
 
+## Structure
+
+- `index.md` — Portal home with quick links and overview.
+- `catalist/` — Dataset directory synced from [Geovation/catalist](https://github.com/Geovation/catalist).
+- `handbook/` — Startup tech handbook passed to every cohort.
+- `tech-team/` — How startups work with the Tech Team, clinics, POCs, and team members.
+- `partner-data/` — Hub for partner datasets and platforms:
+  - `os-data/` — Ordnance Survey NGD, APIs, More than Maps, and Ellipsis Drive.
+  - `hmlr-data/` — HM Land Registry National Polygon Service, Price Paid Data, and UPRN spine.
+  - `environmental-satellite-data/` — Defra registers, NERC science, and Earth Observation Data Hub (SAC).
+  - `licensing/` — Data licensing progression from prototype to pilot validation and commercial launch.
+- `tools-and-guides/` — Developer guides and open-source tools:
+  - `basemaps/` — Practical guide to vector vs raster basemaps and self-hosting OS Open Zoomstack.
+  - `os-ngd-apis/` — OS NGD API query patterns and Murray's Catalyst wrappers.
+  - `ons-geography/` — UK statistical boundaries, postcode lookups, and proxy APIs.
+  - `desktop-gis/` — QGIS quickstart and GDAL/OGR conversion one-liners.
+  - `patterns/` — Example workflows for prototypes and proofs of concept with Mermaid diagrams.
+  - `glossary/` — Plain-English startup definitions for geospatial acronyms, coordinates, and property terms.
+
+## Brand and style guidelines
+
+Geovation is run by Ordnance Survey in partnership with HM Land Registry, Defra, NERC, and Satellite Applications Catapult.
+
+### Palette
+
+| Role          | Colour           | Hex                   | Usage                                      |
+| :------------ | :--------------- | :-------------------- | :----------------------------------------- |
+| **Primary**   | Geovation Teal   | `#008272`             | Nav active links, primary buttons, accents |
+| **Headings**  | Deep Slate       | `#111827`             | Page titles, headings                      |
+| **Accent**    | Mint Green       | `#00D2A0`             | Badges, highlight borders                  |
+| **Secondary** | OS Blue          | `#006699`             | External/info links                        |
+| **Surfaces**  | Light Sand/White | `#FFFFFF` / `#F8FAF9` | Cards, backgrounds                         |
+| **Borders**   | Muted Grey       | `#E2E8E5`             | Card outlines, table lines                 |
+| **Text**      | Slate Body       | `#2C3437` / `#374151` | Accessible copy                            |
+
+Variables are defined in `_sass/custom/setup.scss` and mapped in `_sass/color_schemes/geovation.scss`.
+
+### Writing rules
+
+- **Sentence case:** All headings and nav labels use sentence case (e.g. `Startup tech handbook`).
+- **Short & practical:** Keep pages concise and starter-oriented. Avoid long essays.
+- **Vendor-agnostic:** We don't sell software or push products; we can describe the things we like but choose the tool to fit the problem.
+- **Evergreen:** Link to provider pricing/plans rather than hardcoding transient figures.
+
+## Markdown conventions
+
+### Page frontmatter
+
+```yaml
+---
+title: Page title in sentence case
+nav_order: 3
+has_children: false
+published: true
+---
+```
+
+### Callouts
+
+```markdown
+{: .note }
+
+> **Pro tip:** Default to vector tiles for web apps.
+
+{: .important }
+
+> Restrict OS Data Hub API keys by domain or IP.
+```
+
+### Video embeds
+
+```liquid
+{% raw %}{% include youtube.html id="VIDEO_ID" title="Video title" %}{% endraw %}
+```
+
+### Helpful repository cards
+
+Display GitHub repositories as styled cards without raw HTML:
+
+```liquid
+{% raw %}{% include repo_card.html
+  repo="Geovation/catalyst-open-zoomstack"
+  title="catalyst-open-zoomstack"
+  tag="Shell & Python"
+  description="Process nationwide OS Open Zoomstack .mbtiles into static vector tiles or serverless PMTiles."
+  details="Hosting: deploy to S3, Azure Blob Storage, or GitHub Pages."
+%}{% endraw %}
+```
+
+- `repo`: GitHub organization and repository name (e.g. `Geovation/repo-name`).
+- `title` (optional): Display title. Defaults to `repo`.
+- `tag` (optional): Small pill badge (e.g. `Python`, `DuckDB`, `Azure Functions`).
+- `description` (optional): Plain-English summary of what the repository does.
+- `details` (optional): Extra deployment or hosting guidance shown in a secondary footer.
+- `url` (optional): Override target URL. Defaults to `https://github.com/{{ repo }}`.
+
+### Code snippets with title and description
+
+Display copyable code snippets with a header, language indicator, and plain-English description:
+
+```liquid
+{% raw %}{% include code_snippet.html
+  title="Generate PMTiles archive"
+  description="Convert GeoJSON features into a single-file serverless vector tile archive."
+  lang="bash"
+  code="tippecanoe -o parcels.pmtiles -zg --drop-densest-as-needed input.geojson"
+%}{% endraw %}
+```
+
+For multiline snippets, use Liquid's `{% raw %}{% capture %}{% endraw %}` block:
+
+```liquid
+{% raw %}{% capture my_code %}
+curl -s "https://api.os.uk/search/places/v1/postcode?postcode=EC1V1JN&key=$OS_API_KEY" \
+  | jq '.results[0].DPA.ADDRESS'
+{% endcapture %}
+{% include code_snippet.html
+  title="Search address by postcode"
+  description="Query the OS Places API for an address record."
+  lang="bash"
+  code=my_code
+%}{% endraw %}
+```
+
+## Local preview
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+Open [http://localhost:4000](http://localhost:4000) to preview.
