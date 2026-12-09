@@ -1,15 +1,15 @@
 {
   theme: "base",
   themeVariables: {
-    primaryColor: "#eaf4f2",
-    primaryBorderColor: "#008272",
-    primaryTextColor: "#111827",
-    lineColor: "#008272",
-    secondaryColor: "#f7faf9",
-    secondaryBorderColor: "#e2e8e5",
+    primaryColor: "#fff7e7",
+    primaryBorderColor: "#f7a70b",
+    primaryTextColor: "#191100",
+    lineColor: "#f56f0e",
+    secondaryColor: "#f8f9fa",
+    secondaryBorderColor: "#e9ecef",
     secondaryTextColor: "#2c3437",
     tertiaryColor: "#ffffff",
-    tertiaryBorderColor: "#e2e8e5",
+    tertiaryBorderColor: "#e9ecef",
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     fontSize: "13px"
   },
@@ -20,3 +20,4 @@
     padding: 12
   }
 }
+

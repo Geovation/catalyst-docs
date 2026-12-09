@@ -53,10 +53,12 @@ Used for data discovery and testing sample areas under developer licences:
 
 ### Partners & portals
 
-- **Ordnance Survey (OS)**: Access APIs (Vector Tiles, Features, Places, Downloads) at [OS Data Hub](https://osdatahub.os.uk/). Check out [More than maps](https://docs.os.uk/more-than-maps) for guides on coordinate systems and address matching.
-- **HM Land Registry (HMLR)**: Access boundary polygons and Price Paid Data at [use-land-property-data.service.gov.uk](https://use-land-property-data.service.gov.uk/). **Tip:** use the Unique Property Reference Number (UPRN) as your spine to reliably join titles, addresses, and planning records.
-- **Defra, NERC & SAC**: Satellite optical and radar imagery via the [Earth Observation Data Hub](https://eodatahub.org.uk/) and flood/environmental data via [data.gov.uk](https://data.gov.uk/).
-- **Code examples**: Starter scripts in the [Geovation code examples labs](https://github.com/Geovation/code_examples_labs).
+- [OS Data Hub](https://osdatahub.os.uk/): Access Vector Tiles, Features, Places, and Downloads APIs from Ordnance Survey
+- [OS More than Maps](https://docs.os.uk/more-than-maps): Invaluable guides on coordinate reference systems, address matching, and routing
+- [HMLR Land and Property Data](https://use-land-property-data.service.gov.uk/): Access boundary polygons and Price Paid Data from HM Land Registry
+- [Earth Observation Data Hub](https://eodatahub.org.uk/): Satellite optical and radar imagery from NERC and Satellite Applications Catapult
+- [National Data Library (data.gov.uk)](https://data.gov.uk/): Government open datasets including Defra flood and environmental registers
+- [Geovation Code Examples Labs](https://github.com/Geovation/code_examples_labs): Practical starter scripts for partner APIs
 
 ## 3. Tech foundations checklist
 
@@ -67,6 +69,13 @@ Used for data discovery and testing sample areas under developer licences:
 ## 4. Architecture and stack choices
 
 Common trade-offs we talk through in technical clinics:
+
+{% include essential_reading.html
+  title="Tech Series: How to choose a good problem for your startup"
+  url="https://geovation.uk/insights/tech-series-how-to-choose-a-good-problem-for-your-start-up/"
+  source="Geovation Tech Series"
+  description="A structured framework for evaluating market problem size, customer pain points, and data availability before committing engineering time."
+%}
 
 ### Monolith vs serverless for early MVPs
 
@@ -87,6 +96,13 @@ When simplifying or consolidating your backend:
 4. **Disable before deleting**: Point traffic to the new service and temporarily turn off the old infrastructure for a few days to verify that nothing breaks.
 5. **Clean up thoroughly**: Once you're confident, delete retired databases, serverless functions, and storage buckets so you're not paying for idle cloud resources.
 
+{% include essential_reading.html
+  title="Technical debt and software entropy"
+  url="https://geovation.uk/insights/technical-debt-and-software-entropy/"
+  source="Geovation Tech Series"
+  description="Managing code and spatial data debt so early prototype speed doesn't compromise system reliability and long-term maintainability."
+%}
+
 ## 5. AI-assisted development
 
 AI coding assistants can speed up development, but clinics frequently uncover two common traps:
@@ -99,3 +115,4 @@ AI coding assistants can speed up development, but clinics frequently uncover tw
 - **Keep two organisation owners**: Make sure at least two co-founders or tech leads have Owner access on your GitHub org so you don't get locked out if someone is away.
 - **Back up 2FA recovery codes**: Store recovery codes in your team password manager—phones get replaced, dropped, or lost more often than you'd think.
 - **Lock down API keys**: Restrict production keys by domain referer or IP in the OS Data Hub and cloud dashboards so they can't be reused elsewhere if exposed.
+

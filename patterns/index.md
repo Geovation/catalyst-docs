@@ -1,7 +1,7 @@
 ---
 title: Technical patterns
 parent: Tools and guides
-nav_order: 5
+nav_order: 6
 has_children: false
 published: true
 ---

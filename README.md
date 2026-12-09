@@ -16,9 +16,10 @@ The developer and data portal created by the [Geovation](https://geovation.uk/) 
   - `environmental-satellite-data/` — Defra registers, NERC science, and Earth Observation Data Hub (SAC).
   - `licensing/` — Data licensing progression from prototype to pilot validation and commercial launch.
 - `tools-and-guides/` — Developer guides and open-source tools:
-  - `basemaps/` — Practical guide to vector vs raster basemaps and self-hosting OS Open Zoomstack.
+  - `basemaps/` — Practical guide to vector vs raster basemaps and hosting OS Open Zoomstack with catalyst-open-zoomstack.
   - `os-ngd-apis/` — OS NGD API query patterns and Murray's Catalyst wrappers.
   - `ons-geography/` — UK statistical boundaries, postcode lookups, and proxy APIs.
+  - `gb-places-index/` — GB Places Index tool and client-side JavaScript library.
   - `desktop-gis/` — QGIS quickstart and GDAL/OGR conversion one-liners.
   - `patterns/` — Example workflows for prototypes and proofs of concept with Mermaid diagrams.
   - `glossary/` — Plain-English startup definitions for geospatial acronyms, coordinates, and property terms.
@@ -31,12 +32,12 @@ Geovation is run by Ordnance Survey in partnership with HM Land Registry, Defra,
 
 | Role          | Colour           | Hex                   | Usage                                      |
 | :------------ | :--------------- | :-------------------- | :----------------------------------------- |
-| **Primary**   | Geovation Teal   | `#008272`             | Nav active links, primary buttons, accents |
-| **Headings**  | Deep Slate       | `#111827`             | Page titles, headings                      |
-| **Accent**    | Mint Green       | `#00D2A0`             | Badges, highlight borders                  |
-| **Secondary** | OS Blue          | `#006699`             | External/info links                        |
-| **Surfaces**  | Light Sand/White | `#FFFFFF` / `#F8FAF9` | Cards, backgrounds                         |
-| **Borders**   | Muted Grey       | `#E2E8E5`             | Card outlines, table lines                 |
+| **Brand**     | Geovation Gold   | `#F7A70B`             | Primary buttons, active nav border, badge  |
+| **Brand Dark**| Geovation Amber  | `#F56F0E`             | Button hover, active accents               |
+| **Headings**  | Deep Slate       | `#191100` / `#111827` | Page titles, headings                      |
+| **Links**     | Dark Slate       | `#111827`             | Accessible copy links (underlined)         |
+| **Surfaces**  | Clean White/Light| `#FFFFFF` / `#F8F9FA` | Neutral flat cards, sidebar, code blocks   |
+| **Dividers**  | Muted Grey       | `#E9ECEF`             | Subtle flat dividers, table lines          |
 | **Text**      | Slate Body       | `#2C3437` / `#374151` | Accessible copy                            |
 
 Variables are defined in `_sass/custom/setup.scss` and mapped in `_sass/color_schemes/geovation.scss`.

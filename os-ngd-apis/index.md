@@ -36,7 +36,7 @@ There are three main ways to pull NGD data into your project:
   code="curl -s 'https://api.os.uk/features/ngd/ofa/v1/collections?key=$OS_API_KEY' | jq '.collections[] | {id: .id, title: .title}'"
 %}
 
-## Murray's Catalyst NGD wrappers
+## NGD wrappers
 
 Querying the raw NGD API across multiple collections or large boundary polygons means handling pagination, coordinate transformations, and rate limits yourself.
 

@@ -49,7 +49,7 @@ Your basemap gives a context to everything you plot on top of it. Picking betwee
 
 ## Self-hosting OS Open Zoomstack
 
-If you'd rather host your own vector basemap—avoiding third-party API limits, external dependencies, or tile fees—you can self-host Ordnance Survey's open basemap:
+If you'd rather host your own vector basemap—avoiding third-party API limits, external dependencies, or tile fees—you can self-host Ordnance Survey's open basemap using our [catalyst-open-zoomstack](https://github.com/Geovation/catalyst-open-zoomstack) tool:
 
 {% include repo_card.html
   repo="Geovation/catalyst-open-zoomstack"
@@ -58,6 +58,13 @@ If you'd rather host your own vector basemap—avoiding third-party API limits, 
   description="Process nationwide OS Open Zoomstack Mapbox Tiles (.mbtiles) into static vector tiles or a single serverless PMTiles archive."
   details="Hosting: deploy the static tile directory to Amazon S3, Azure Blob Storage, or GitHub Pages for pennies per month with zero server maintenance."
 %}
+
+### How to host Open Zoomstack
+
+1. **Download Open Zoomstack**: Get the nationwide `.mbtiles` package free under the Open Government Licence (OGL) from the [OS Data Hub Downloads API](https://osdatahub.os.uk/downloads/open/OpenZoomstack).
+2. **Convert tiles**: Clone [catalyst-open-zoomstack](https://github.com/Geovation/catalyst-open-zoomstack) and run the conversion script to generate either static XYZ vector tile folders or a single `.pmtiles` archive.
+3. **Deploy to object storage**: Upload the tile files to Amazon S3, Azure Blob Storage, Cloudflare R2, or GitHub Pages with CORS headers enabled.
+4. **Render with MapLibre**: Point your MapLibre GL style directly at your storage endpoint or use the client-side PMTiles plugin. You get a nationwide vector basemap for pennies per month with zero backend server maintenance.
 
 ## Generating custom vector tiles
 

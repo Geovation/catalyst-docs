@@ -1,0 +1,15 @@
+<div class="essential-reading">
+  <div class="essential-reading-meta">
+    <span class="essential-reading-badge">{{ include.badge | default: "Essential reading" }}</span>
+    {% if include.source %}
+    <span class="essential-reading-source">{{ include.source }}</span>
+    {% endif %}
+  </div>
+  <a href="{{ include.url }}" class="essential-reading-link" target="_blank" rel="noopener noreferrer">
+    <span class="essential-reading-title">{{ include.title }}</span>
+    <svg class="essential-reading-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+  </a>
+  {% if include.description %}
+  <p class="essential-reading-desc">{{ include.description }}</p>
+  {% endif %}
+</div>

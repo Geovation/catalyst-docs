@@ -30,6 +30,13 @@ When building your initial proof of concept:
 - **Open government data**: Datasets published under the Open Government Licence (OGL), such as HMLR Price Paid Data, Office for National Statistics (ONS) boundaries, and Defra open registers. These are completely free to use from day one.
 - **What this covers**: Building prototypes, testing your architecture, and running internal trials. Developer licences are meant for experimentation, so you'll need a commercial agreement before selling or launching publicly.
 
+{% include essential_reading.html
+  title="State of Open Conference reflections"
+  url="https://geovation.uk/insights/state-of-open-conference-reflections/"
+  source="Geovation Insights"
+  description="Key takeaways on open-source software, open government data, and building commercial startup products on public digital infrastructure."
+%}
+
 ## Stage 2: Validation and pilots
 
 When testing your product with initial design partners or cohort peers:

@@ -22,6 +22,8 @@ Once you map a postcode or coordinate to an ONS code, you instantly unlock:
 
 Wrangling multi-gigabyte national postcode lookup tables can really drag down early development. To get you up and running without setting up massive database dumps, we've built a few open-source shortcuts:
 
+Need to search place names, towns, or localities rather than postcodes? Check out our [GB Places Index guide]({{ site.baseurl }}/gb-places-index/), which combines OS Open Names and Overture Places into a client-side search library with zero backend hosting costs.
+
 {% include repo_card.html
   repo="Geovation/catalyst-ons-geographies-db"
   title="catalyst-ons-geographies-db"
@@ -75,4 +77,7 @@ curl -s "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Loca
 
 ## Related datasets in Catalist
 
-Explore [Administrative Boundaries]({{ site.baseurl }}/catalist/Administrative%20Boundaries.html) and [Demographics]({{ site.baseurl }}/catalist/Demographics.html).
+Explore related themes in the Catalist directory:
+
+- [Administrative Boundaries]({{ site.baseurl }}/catalist/Administrative%20Boundaries.html): Council, electoral, and statistical boundary datasets
+- [Demographics]({{ site.baseurl }}/catalist/Demographics.html): Census, population, and deprivation indices

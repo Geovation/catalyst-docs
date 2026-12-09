@@ -53,10 +53,10 @@ callouts:
     color: blue
   new:
     title: New
-    color: green
+    color: yellow
   note:
     title: Note
-    color: green
+    color: yellow
   warning:
     title: Warning
     color: red

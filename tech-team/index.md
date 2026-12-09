@@ -9,7 +9,7 @@ published: true
 
 We're here to help you turn ideas into working geospatial software. We're developers and data folks who work alongside founders every day, tackling technical problems and exploring what's possible with location data.
 
-[👉 Book a 30-minute tech clinic](https://outlook.office.com/book/TechClinics@OrdnanceSurvey.onmicrosoft.com/?ismsaljsauthenabled){: .btn .btn-primary }
+[Book a 30-minute tech clinic](https://outlook.office.com/book/TechClinics@OrdnanceSurvey.onmicrosoft.com/?ismsaljsauthenabled){: .btn .btn-primary }
 
 ## How we work
 
@@ -39,6 +39,13 @@ Beyond one-off clinics, we work with cohort startups on short, focused proofs of
 These are collaborative experiments to tackle an innovative technical question—like joining unexpected datasets, testing new spatial APIs, or prototyping a tricky data pipeline. We can use our [example workflows]({{ site.baseurl }}/patterns/) as practical starting points.
 
 Working together gives you a working prototype with less risk, and gives us real-world insight into where location data tools need to evolve. If you have an idea for a POC, bring it to a clinic.
+
+{% include essential_reading.html
+  title="Tech Series: Bad ideas can still be valid"
+  url="https://geovation.uk/insights/tech-series-bad-ideas-can-still-be-valid/"
+  source="Geovation Tech Series"
+  description="Why early-stage assumptions, rough prototypes, and seemingly flawed starting points often uncover genuine market needs and workable technical pivots."
+%}
 
 ### Independent and technology-agnostic
 

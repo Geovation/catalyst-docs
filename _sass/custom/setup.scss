@@ -1,26 +1,35 @@
-// Custom brand setup variables for Geovation
-// Imported before color schemes and custom.scss
+// Geovation Brand Setup Variables
+// Authentic Geovation color tokens - warm gold brand, clean light surfaces, no green
 
-$geovation-teal: #008272 !default;
-$geovation-teal-dark: #00685b !default;
-$geovation-teal-light: #eaf4f2 !default;
-$geovation-teal-tint: #e5f5f2 !default;
+// Core Brand Accents
+$geovation-brand: #f7a70b !default;       // Geovation warm gold / amber
+$geovation-brand-dark: #f56f0e !default;  // Deeper brand hover
+$geovation-brand-deep: #b07700 !default;  // High-contrast deep amber
+$geovation-brand-light: #fff7e7 !default; // Light warm gold tint
+$geovation-brand-pale: #fef9ed !default;  // Subtle card/active tint
 
-$geovation-mint: #00d2a0 !default;
+// Typography & Dark Neutrals
+$geovation-slate-dark: #191100 !default;  // Primary heading & brand dark
+$geovation-slate-body: #2c3437 !default;  // Primary body text
+$geovation-slate-muted: #595959 !default; // Muted metadata & preview text
 
-$geovation-slate-dark: #111827 !default;
-$geovation-slate-body: #2c3437 !default;
-$geovation-slate-muted: #4b5563 !default;
-
+// Light Theme Surfaces (Clean & Flat)
 $geovation-surface-white: #ffffff !default;
-$geovation-surface-light: #f7faf9 !default;
-$geovation-surface-hover: #fafcfb !default;
-$geovation-border: #e2e8e5 !default;
-$geovation-border-light: #f0f3f2 !default;
+$geovation-surface-light: #f8f9fa !default; // Neutral flat background for cards/code
+$geovation-surface-hover: #f1f3f5 !default;
+$geovation-border: #e9ecef !default;        // Subtle flat divider
+$geovation-border-light: #f1f3f5 !default;
 
-$geovation-support-blue: #006699 !default;
-$geovation-support-blue-dark: #005a87 !default;
-$geovation-support-blue-tint: #e6f1f8 !default;
-
+// Semantic Accents
+$geovation-support-blue: #0f4c81 !default;
+$geovation-support-blue-tint: #f0f4f8 !default;
 $geovation-amber-dark: #92400e !default;
-$geovation-amber-tint: #fef3c7 !default;
+$geovation-amber-tint: #fff7e7 !default;
+
+// Legacy alias compatibility (mapped to warm brand palette)
+$geovation-teal: $geovation-brand !default;
+$geovation-teal-dark: $geovation-brand-dark !default;
+$geovation-teal-light: $geovation-brand-light !default;
+$geovation-teal-tint: $geovation-brand-light !default;
+$geovation-mint: $geovation-brand !default;
+

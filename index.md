@@ -12,7 +12,13 @@ published: true
 
 It's our slightly nerdy double pun: a **Catalyst** for **St**artups, and the home of our **Cata-list** dataset directory.
 
-Geovation is run by [Ordnance Survey](https://www.ordnancesurvey.co.uk/) (OS) in partnership with [HM Land Registry](https://www.gov.uk/government/organisations/land-registry) (HMLR), the [Department for Environment, Food and Rural Affairs](https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs) (Defra), the [Natural Environment Research Council](https://www.ukri.org/councils/nerc/) (NERC), and the [Satellite Applications Catapult](https://sa.catapult.org.uk/) (SAC). We help founders build products on location, land, environmental, and property data.
+We help founders build products on location, land, environmental, and property data. Geovation is supported by five core partners:
+
+- [Ordnance Survey](https://www.ordnancesurvey.co.uk/): Great Britain's national mapping agency
+- [HM Land Registry](https://www.gov.uk/government/organisations/land-registry): Land and property ownership across England and Wales
+- [Department for Environment, Food and Rural Affairs](https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs) (Defra): Rural, flood, and environmental registers
+- [Natural Environment Research Council](https://www.ukri.org/councils/nerc/) (NERC): Environmental and Earth observation science
+- [Satellite Applications Catapult](https://sa.catapult.org.uk/) (SAC): Satellite applications and commercial space data
 
 [Book a tech clinic](https://outlook.office.com/book/TechClinics@OrdnanceSurvey.onmicrosoft.com/?ismsaljsauthenabled){: .btn .btn-primary .mr-2 }
 [Browse data directory (Catalist)]({{ site.baseurl }}/catalist/){: .btn }

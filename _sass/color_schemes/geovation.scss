@@ -6,17 +6,18 @@ $body-background-color: $geovation-surface-white;
 $body-heading-color: $geovation-slate-dark;
 $body-text-color: $geovation-slate-body;
 
-// Geovation Brand Accents
-$link-color: $geovation-teal;
+// Geovation Brand Accents - Clean, light, flat
+$link-color: #111827;
 $nav-child-link-color: $geovation-slate-muted;
 $sidebar-color: $geovation-surface-light;
-$base-button-color: $geovation-teal-light;
-$btn-primary-color: $geovation-teal;
+$base-button-color: $geovation-surface-light;
+$btn-primary-color: $geovation-brand;
 $code-background-color: $geovation-surface-light;
-$feedback-color: $geovation-teal-light;
+$feedback-color: $geovation-brand-light;
 $table-background-color: $geovation-surface-white;
 $search-background-color: $geovation-surface-white;
 $search-result-preview-color: $geovation-slate-muted;
 $border-color: $geovation-border;
 
 @import "./vendor/accessible-pygments/github-light";
+

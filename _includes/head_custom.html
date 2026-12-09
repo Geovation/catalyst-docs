@@ -1,2 +1,61 @@
 <!-- Geovation SVG favicon -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23008272' d='M16 2C10.48 2 6 6.48 6 12c0 7.2 10 18 10 18s10-10.8 10-18c0-5.52-4.48-10-10-10zm0 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23F7A70B' d='M16 2C10.48 2 6 6.48 6 12c0 7.2 10 18 10 18s10-10.8 10-18c0-5.52-4.48-10-10-10zm0 14c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z'/%3E%3C/svg%3E">
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Graceful formatting for Catalist data directory pages
+    var path = window.location.pathname;
+    if (path.indexOf("/catalist/") !== -1) {
+      document.body.classList.add("catalist-page");
+
+      // Format dataset metadata lists: prune empty entries and refine link text
+      document.querySelectorAll(".main-content ul").forEach(function(ul) {
+        var items = ul.querySelectorAll(":scope > li");
+        var isMetadata = false;
+        items.forEach(function(li) {
+          var strong = li.querySelector(":scope > strong:first-child");
+          if (strong && /^(Category|Secondary Category|Provider|Licensing|Data link|Docs link):/i.test(strong.textContent)) {
+            isMetadata = true;
+          }
+        });
+
+        if (isMetadata) {
+          ul.classList.add("catalist-metadata");
+          items.forEach(function(li) {
+            var strong = li.querySelector(":scope > strong:first-child");
+            if (strong) {
+              var clone = li.cloneNode(true);
+              var s = clone.querySelector(":scope > strong:first-child");
+              if (s) s.remove();
+              var text = clone.textContent.trim();
+              if (!text) {
+                li.remove();
+              } else {
+                var a = li.querySelector("a");
+                if (a) {
+                  if (/^Data link/i.test(a.textContent.trim())) {
+                    a.textContent = "Access data ↗";
+                  } else if (/^Docs link/i.test(a.textContent.trim())) {
+                    a.textContent = "Documentation ↗";
+                  }
+                }
+              }
+            }
+          });
+        }
+      });
+
+      // Refine table link labels
+      document.querySelectorAll(".table-wrapper table td a").forEach(function(a) {
+        var text = a.textContent.trim();
+        if (/^Data link/i.test(text)) {
+          a.textContent = "Data ↗";
+        } else if (/^Docs link/i.test(text)) {
+          a.textContent = "Docs ↗";
+        }
+      });
+    }
+  });
+</script>
+
+

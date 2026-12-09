@@ -63,7 +63,7 @@ The INSPIRE Index Polygons dataset gives you indicative boundary outlines for re
 sqlite3 property.db <<EOF
 .mode csv
 .import pp-monthly-update-new-tables.csv price_paid
-SELECT COUNT(\*), AVG(CAST(c1 AS INT)) FROM price_paid;
+SELECT COUNT(*), AVG(CAST(c1 AS INT)) FROM price_paid;
 EOF
 {% endcapture %}
 {% include code_snippet.html
