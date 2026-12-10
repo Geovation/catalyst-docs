@@ -21,6 +21,7 @@ The developer and data portal created by the [Geovation](https://geovation.uk/) 
   - `ons-geography/` — UK statistical boundaries, postcode lookups, and proxy APIs.
   - `gb-places-index/` — GB Places Index tool and client-side JavaScript library.
   - `desktop-gis/` — QGIS quickstart and GDAL/OGR conversion one-liners.
+  - `code-examples/` — Direct links to individual Python labs in Geovation/code_examples_labs, without copying their code.
   - `patterns/` — Example workflows for prototypes and proofs of concept with Mermaid diagrams.
   - `glossary/` — Plain-English startup definitions for geospatial acronyms, coordinates, and property terms.
 
@@ -74,6 +75,10 @@ published: true
 > Restrict OS Data Hub API keys by domain or IP.
 ```
 
+### Tables of contents
+
+Use the theme's built-in child-page table of contents on section landing pages rather than duplicating its links in the page content. Add a concise `summary` to each child page's frontmatter to show its description beside the link. For synced Catalist pages, set summaries using path-scoped frontmatter defaults in `_config.yml` so the sync cannot overwrite them.
+
 ### Video embeds
 
 ```liquid
@@ -89,6 +94,7 @@ Display GitHub repositories as styled cards without raw HTML:
   repo="Geovation/catalyst-open-zoomstack"
   title="catalyst-open-zoomstack"
   tag="Shell & Python"
+  docs_url="https://github.com/Geovation/catalyst-open-zoomstack#readme"
   description="Process nationwide OS Open Zoomstack .mbtiles into static vector tiles or serverless PMTiles."
   details="Hosting: deploy to S3, Azure Blob Storage, or GitHub Pages."
 %}{% endraw %}
@@ -100,6 +106,12 @@ Display GitHub repositories as styled cards without raw HTML:
 - `description` (optional): Plain-English summary of what the repository does.
 - `details` (optional): Extra deployment or hosting guidance shown in a secondary footer.
 - `url` (optional): Override target URL. Defaults to `https://github.com/{{ repo }}`.
+- `docs_url` (optional): Documentation link. Defaults to the repository README.
+- `tests_url` (optional): Test suite or checks link. Defaults to GitHub Actions; this does not imply a repository has automated tests.
+- `demo_url` (optional): A deployed demo or interactive test harness, when the project provides one.
+- `license` (optional): Verified code licence name, linked to `LICENSE` on the default branch. Omit when no licence is declared; do not infer a licence from the repository being public.
+
+Cards identify the external GitHub repository and include documentation, tests/checks, issue, fork, and star links. Source-data licences may differ from the code licence.
 
 ### Code snippets with title and description
 
@@ -113,6 +125,8 @@ Display copyable code snippets with a header, language indicator, and plain-Engl
   code="tippecanoe -o parcels.pmtiles -zg --drop-densest-as-needed input.geojson"
 %}{% endraw %}
 ```
+
+Snippets are rendered through Jekyll's Markdown/Rouge pipeline, so `lang` controls syntax highlighting (for example `python`, `javascript`, `bash`, `sql`, or `html`). HTML inside code is escaped by the renderer. The code surface uses a separate light background; descriptions are not part of the copied code.
 
 For multiline snippets, use Liquid's `{% raw %}{% capture %}{% endraw %}` block:
 
@@ -128,6 +142,12 @@ curl -s "https://api.os.uk/search/places/v1/postcode?postcode=EC1V1JN&key=$OS_AP
   code=my_code
 %}{% endraw %}
 ```
+
+### Progressive enhancement
+
+- Catalist pages are synced from another repository. `assets/js/catalist.js` recognises metadata labels and groups each dataset heading, description, and metadata into a `.catalist-entry` card. Style these hooks locally rather than editing synced Markdown; the original content and anchors remain usable without JavaScript.
+- The GB Places Index page includes a small live search. `assets/js/place-search.js` loads the project's published browser client only when a search is submitted, shows up to five results, and reports empty/error states. No API keys or backend are needed. Keep data attribution visible and review it when the source-data edition changes. The full harness link remains available without JavaScript.
+- The Code examples page links to each lab on the upstream default branch (`master`). Update the index when scripts are added, renamed, or removed upstream; do not copy the scripts into this site.
 
 ## Local preview
 

@@ -1,5 +1,6 @@
 ---
 title: Startup glossary
+summary: "Plain-English definitions for geospatial acronyms, coordinates, and property terms."
 parent: Tools and guides
 nav_order: 7
 has_children: false

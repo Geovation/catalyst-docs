@@ -1,5 +1,6 @@
 ---
 title: Ordnance Survey
+summary: "OS NGD, APIs, More than Maps, and sample data for location-based products."
 parent: Partner data
 nav_order: 1
 has_children: false

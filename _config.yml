@@ -10,6 +10,75 @@ defaults:
       type: pages
     values:
       layout: default
+  # Keep summaries for synced Catalist pages outside the generated Markdown.
+  - scope:
+      path: "catalist/Addressing.md"
+    values:
+      summary: "Address records, UPRNs, postcodes, and property lookup datasets."
+  - scope:
+      path: "catalist/Administrative Boundaries.md"
+    values:
+      summary: "Administrative and statistical boundaries, built-up areas, and boundary lines."
+  - scope:
+      path: "catalist/Basemaps & Terrain.md"
+    values:
+      summary: "Basemaps, terrain, LiDAR, historic maps, and open mapping layers."
+  - scope:
+      path: "catalist/Buildings.md"
+    values:
+      summary: "Building footprints, energy certificates, valuations, ownership, and planning data."
+  - scope:
+      path: "catalist/Climate & Weather.md"
+    values:
+      summary: "Climate observations, atmospheric monitoring, flood records, and river flows."
+  - scope:
+      path: "catalist/Demographics.md"
+    values:
+      summary: "Census, deprivation, education, population, and neighbourhood statistics."
+  - scope:
+      path: "catalist/Energy & Infrastructure.md"
+    values:
+      summary: "Energy performance certificates, solar potential, and mapped structures."
+  - scope:
+      path: "catalist/Health & Safety.md"
+    values:
+      summary: "Care services, road collisions, public health, sewage discharges, and crime data."
+  - scope:
+      path: "catalist/History.md"
+    values:
+      summary: "Historic maps, heritage sites, former habitats, and changing boundaries."
+  - scope:
+      path: "catalist/Land & Land Use.md"
+    values:
+      summary: "Land parcels, planning, brownfield sites, greenspace, and protected areas."
+  - scope:
+      path: "catalist/Places & Points-of-Interest.md"
+    values:
+      summary: "Place names, points of interest, visitor attractions, and accommodation."
+  - scope:
+      path: "catalist/Retail.md"
+    values:
+      summary: "Retail centres, shops, banks, commercial property, and visitor destinations."
+  - scope:
+      path: "catalist/Road & Transportation.md"
+    values:
+      summary: "Road networks, routing, public transport, rail feeds, and traffic data."
+  - scope:
+      path: "catalist/Satellite & Aerial Imagery.md"
+    values:
+      summary: "Satellite, aerial, and hyperspectral imagery for observing places and change."
+  - scope:
+      path: "catalist/Soil.md"
+    values:
+      summary: "Soil information and nutrient-neutrality catchments for land-use analysis."
+  - scope:
+      path: "catalist/Vegetation.md"
+    values:
+      summary: "Habitats, trees, hedgerows, and canopy-height datasets."
+  - scope:
+      path: "catalist/Water & Hydrology.md"
+    values:
+      summary: "Flood risk, river networks, water monitoring, and sewage discharges."
 
 mermaid:
   # Version of mermaid library

@@ -1,5 +1,6 @@
 ---
 title: Data licensing and launch
+summary: "Move from developer sandboxes to pilot validation and commercial data licensing."
 parent: Partner data
 nav_order: 4
 has_children: false

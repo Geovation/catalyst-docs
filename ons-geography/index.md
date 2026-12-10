@@ -1,5 +1,6 @@
 ---
 title: ONS geographies and lookups
+summary: "Statistical boundaries, postcode lookups, DuckDB tools, and proxy APIs."
 parent: Tools and guides
 nav_order: 3
 has_children: false
@@ -26,6 +27,7 @@ Need to search place names, towns, or localities rather than postcodes? Check ou
 
 {% include repo_card.html
   repo="Geovation/catalyst-ons-geographies-db"
+  license="MIT"
   title="catalyst-ons-geographies-db"
   tag="DuckDB"
   description="Builds and publishes a pre-indexed ons_postcodes.duckdb file for fast, zero-server SQL lookups in local development."
@@ -34,6 +36,7 @@ Need to search place names, towns, or localities rather than postcodes? Check ou
 
 {% include repo_card.html
   repo="Geovation/catalyst-ons-geographies-python"
+  license="MIT"
   title="catalyst-ons-geographies-python"
   tag="Python"
   description="Lightweight Python package to query ONS statistical units from UK postcodes locally without network overhead."
@@ -41,6 +44,7 @@ Need to search place names, towns, or localities rather than postcodes? Check ou
 
 {% include repo_card.html
   repo="Geovation/catalyst-ons-geographies-azure"
+  license="MIT"
   title="catalyst-ons-geographies-azure"
   tag="Azure Functions"
   description="Serverless proxy API that automatically appends ONS geography lookups onto address results from the OS Places API."
@@ -48,6 +52,7 @@ Need to search place names, towns, or localities rather than postcodes? Check ou
 
 {% include repo_card.html
   repo="Geovation/catalyst-ons-geographies-aws"
+  license="MIT"
   title="catalyst-ons-geographies-aws"
   tag="AWS Lambda"
   description="Serverless AWS Lambda proxy function that appends ONS geography lookups to OS Places address results."
@@ -55,6 +60,7 @@ Need to search place names, towns, or localities rather than postcodes? Check ou
 
 {% include repo_card.html
   repo="Geovation/catalyst-deployment"
+  license="MIT"
   title="catalyst-deployment"
   tag="Azure Bicep & AWS CloudFormation"
   description="1-Click cloud templates to deploy the ONS lookup proxy and DuckDB database into your own cloud account."

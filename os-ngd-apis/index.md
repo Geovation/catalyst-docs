@@ -1,5 +1,6 @@
 ---
 title: Using OS NGD APIs
+summary: "Practical OS National Geographic Database queries, Python wrappers, and deployment templates."
 parent: Tools and guides
 nav_order: 2
 has_children: false
@@ -44,6 +45,7 @@ To save you writing all that plumbing, Murray on our Tech Team built the open-so
 
 {% include repo_card.html
   repo="Geovation/catalyst-ngd-wrappers-python"
+  license="MIT"
   title="catalyst-ngd-wrappers-python"
   tag="Python"
   description="Lightweight Python client handling automatic pagination, collection lookups, and WKT or GeoJSON polygon queries."
@@ -51,6 +53,7 @@ To save you writing all that plumbing, Murray on our Tech Team built the open-so
 
 {% include repo_card.html
   repo="Geovation/catalyst-ngd-wrappers-azure"
+  tests_url="https://github.com/Geovation/catalyst-ngd-wrappers-azure/blob/main/unit_tests.py"
   title="catalyst-ngd-wrappers-azure"
   tag="Azure Functions"
   description="Serverless Python Azure Function app pre-configured to proxy OS NGD Features API requests."
@@ -58,6 +61,7 @@ To save you writing all that plumbing, Murray on our Tech Team built the open-so
 
 {% include repo_card.html
   repo="Geovation/catalyst-ngd-wrappers-aws"
+  tests_url="https://github.com/Geovation/catalyst-ngd-wrappers-aws/blob/main/unit_tests.py"
   title="catalyst-ngd-wrappers-aws"
   tag="AWS Lambda"
   description="Serverless Python AWS Lambda function pre-configured to proxy OS NGD Features API requests."
@@ -65,6 +69,7 @@ To save you writing all that plumbing, Murray on our Tech Team built the open-so
 
 {% include repo_card.html
   repo="Geovation/catalyst-deployment"
+  license="MIT"
   title="catalyst-deployment"
   tag="Azure Bicep & AWS CloudFormation"
   description="1-Click infrastructure-as-code templates to deploy the NGD API wrappers and ONS proxy services."

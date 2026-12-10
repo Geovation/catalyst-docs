@@ -1,5 +1,6 @@
 ---
 title: HM Land Registry
+summary: "Title boundaries, ownership information, UPRN links, and property transaction data."
 parent: Partner data
 nav_order: 2
 has_children: false

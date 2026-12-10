@@ -1,5 +1,6 @@
 ---
 title: Technical patterns
+summary: "Reusable approaches to address enrichment, spatial filtering, scoring, and data-service migration."
 parent: Tools and guides
 nav_order: 6
 has_children: false

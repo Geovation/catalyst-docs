@@ -1,5 +1,6 @@
 ---
 title: Choosing a basemap
+summary: "Vector and raster basemap options, MapLibre GL, and self-hosting OS Open Zoomstack."
 parent: Tools and guides
 nav_order: 1
 has_children: false

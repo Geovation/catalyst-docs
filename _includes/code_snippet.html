@@ -8,5 +8,10 @@
   {% if include.description %}
   <p class="code-snippet-desc">{{ include.description }}</p>
   {% endif %}
-  <div class="language-{{ include.lang | default: 'bash' }} highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{{ include.code | strip }}</code></pre></div></div>
+  {% capture snippet %}
+```{{ include.lang | default: 'text' }}
+{{ include.code | strip }}
+```
+  {% endcapture %}
+  {{ snippet | markdownify }}
 </div>

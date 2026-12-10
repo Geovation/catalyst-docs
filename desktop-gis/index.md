@@ -1,5 +1,6 @@
 ---
 title: Desktop GIS and tools
+summary: "QGIS quickstart and GDAL/OGR command-line tools for inspecting and converting spatial data."
 parent: Tools and guides
 nav_order: 5
 has_children: false
