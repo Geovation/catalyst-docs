@@ -104,7 +104,7 @@ Display GitHub repositories as styled cards without raw HTML:
 
 - `repo`: GitHub organization and repository name (e.g. `Geovation/repo-name`).
 - `title` (optional): Display title. Defaults to `repo`.
-- `tag` (optional): Small pill badge (e.g. `Python`, `DuckDB`, `Azure Functions`).
+- `tag` (optional): Quiet technology label in the footer (e.g. `Python`, `DuckDB`, `Azure Functions`).
 - `description` (optional): Plain-English summary of what the repository does.
 - `details` (optional): Extra deployment or hosting guidance shown in a secondary footer.
 - `url` (optional): Override target URL. Defaults to `https://github.com/{{ repo }}`.
@@ -113,7 +113,7 @@ Display GitHub repositories as styled cards without raw HTML:
 - `demo_url` (optional): A deployed demo or interactive test harness, when the project provides one.
 - `license` (optional): Verified code licence name, linked to `LICENSE` on the default branch. Omit when no licence is declared; do not infer a licence from the repository being public.
 
-Cards identify the external GitHub repository and include documentation, optional tests, and an optional live demo. Show a verified code licence once; keep deployment guidance or separate source-data terms in `details`.
+Cards use a repository icon and clear title above the description, with documentation and optional tests in a compact footer. An optional live demo is the primary action; technology and licence information remain secondary. External links announce that they open in a new tab. Show a verified code licence once; keep deployment guidance or separate source-data terms in `details`.
 
 ### Code snippets with title and description
 
@@ -128,7 +128,7 @@ Display copyable code snippets with a header, language indicator, and plain-Engl
 %}{% endraw %}
 ```
 
-Snippets are rendered through Jekyll's Markdown/Rouge pipeline, so `lang` controls syntax highlighting (for example `python`, `javascript`, `bash`, `sql`, or `html`). HTML inside code is escaped by the renderer. The code surface uses a separate light background; descriptions are not part of the copied code.
+Snippets are rendered through Jekyll's Markdown/Rouge pipeline, so `lang` controls syntax highlighting (for example `python`, `javascript`, `bash`, `sql`, or `html`). HTML inside code is escaped by the renderer. The title, language, description, and code share one light panel; the code sits in a lighter inset with padding on every side. Descriptions are not part of the copied code.
 
 For multiline snippets, use Liquid's `{% raw %}{% capture %}{% endraw %}` block:
 
@@ -153,6 +153,8 @@ curl -s "https://api.os.uk/search/places/v1/postcode?postcode=EC1V1JN&key=$OS_AP
 - `assets/js/accessibility.js` makes overflowing code blocks, diagrams, and tables keyboard-focusable and updates them as the layout resizes. It preserves author-supplied tab order.
 
 ## Accessibility checks
+
+Scrollbars use contrasting slate thumbs and light tracks, retaining native sizing where supported and a 14px fallback otherwise. Forced-colour mode keeps system scrollbars; visibility still follows the browser and operating-system settings.
 
 Check every built page with WCAG 2.2 A/AA automated rules at desktop and mobile widths. Also check keyboard navigation, visible focus, scrollable code/tables, text contrast, reflow, and live-search announcements. Automated results alone do not establish full accessibility conformance; review flagged manual checks and assistive-technology behavior separately.
 
