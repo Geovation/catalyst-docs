@@ -1,12 +1,21 @@
 // Geovation Brand Setup Variables
-// Authentic Geovation color tokens - warm gold brand, clean light surfaces, no green
+// Authentic Geovation color tokens - warm gold, sunset orange, OS navy, cyan, warm stone
 
-// Core Brand Accents
-$geovation-brand: #f7a70b !default;       // Geovation warm gold / amber
-$geovation-brand-dark: #f56f0e !default;  // Deeper brand hover
-$geovation-brand-deep: #b07700 !default;  // High-contrast deep amber
-$geovation-brand-light: #fff7e7 !default; // Light warm gold tint
-$geovation-brand-pale: #fef9ed !default;  // Subtle card/active tint
+// Core Warm Brand Tones
+$geovation-brand: #f7a70b !default;       // Geovation warm gold
+$geovation-brand-dark: #f56f0e !default;  // Geovation sunset orange
+$geovation-brand-deep: #b07700 !default;  // Deep amber
+$geovation-brand-light: #fff7e7 !default; // Warm gold cream tint
+$geovation-brand-pale: #fef9ed !default;  // Subtle warm surface
+
+// Rich Partner & Digital Accents (drawn from geovation.uk & OS)
+$geovation-blue: #006699 !default;        // Ordnance Survey navy
+$geovation-blue-light: #e6f2f8 !default;  // Soft blue surface
+$geovation-cyan: #0693e3 !default;        // Geovation vibrant cyan
+$geovation-cyan-light: #eaf6fc !default;  // Cyan tint
+$geovation-purple: #7a00df !default;      // Geovation digital purple
+$geovation-purple-light: #f4ebfc !default;// Soft purple surface
+$geovation-warm-stone: #efede6 !default;  // Geovation warm background stone
 
 // Typography & Dark Neutrals
 $geovation-slate-dark: #191100 !default;  // Primary heading & brand dark
@@ -15,14 +24,15 @@ $geovation-slate-muted: #595959 !default; // Muted metadata & preview text
 
 // Light Theme Surfaces (Clean & Flat)
 $geovation-surface-white: #ffffff !default;
-$geovation-surface-light: #f8f9fa !default; // Neutral flat background for cards/code
+$geovation-surface-light: #f8f9fa !default; // Clean flat neutral
+$geovation-surface-warm: #fcfbf8 !default;  // Subtle warm card surface
 $geovation-surface-hover: #f1f3f5 !default;
 $geovation-border: #e9ecef !default;        // Subtle flat divider
 $geovation-border-light: #f1f3f5 !default;
 
 // Semantic Accents
-$geovation-support-blue: #0f4c81 !default;
-$geovation-support-blue-tint: #f0f4f8 !default;
+$geovation-support-blue: $geovation-blue !default;
+$geovation-support-blue-tint: $geovation-blue-light !default;
 $geovation-amber-dark: #92400e !default;
 $geovation-amber-tint: #fff7e7 !default;
 

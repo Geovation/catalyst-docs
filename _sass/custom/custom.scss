@@ -1,7 +1,19 @@
 // Geovation custom styles for CatalyST
 // Clean, light-themed, flat, typography-focused design using Geovation brand tokens
 
-// Typography refinement
+// Typography refinement: Geovation brand font (Lato)
+body,
+button,
+input,
+optgroup,
+select,
+textarea,
+.site-title,
+.site-nav,
+.main-content {
+  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -164,7 +176,7 @@ a.skip-to-main:active {
 }
 
 // -----------------------------------------------------------------------------
-// Buttons: 100% Flat - No gradients, no drop shadows, no glowing rings
+// Buttons: Blocky, 100% Flat, Subtle Hover, Sentence Case (Text Never Flips)
 // -----------------------------------------------------------------------------
 .btn,
 .btn-primary,
@@ -173,11 +185,18 @@ a.skip-to-main:active {
 .site-button {
   box-shadow: none !important;
   background-image: none !important;
-  border-radius: 4px !important;
-  transition: background-color 0.15s ease, color 0.15s ease !important;
+  border-radius: 0 !important;
+  transition: background-color 0.15s ease !important;
   text-decoration: none !important;
   vertical-align: middle;
   cursor: pointer;
+  padding: 0.65rem 1.25rem !important;
+  font-family: "Lato", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  text-transform: none !important; // Subtle sentence case, no block caps
+  letter-spacing: normal !important;
+  line-height: 1.25 !important;
 
   &:focus,
   &:focus:hover {
@@ -185,24 +204,23 @@ a.skip-to-main:active {
   }
 }
 
-// Primary Button (Flat Geovation Brand Gold)
+// Primary Button (Blocky Geovation Brand Gold)
 .btn-primary {
   background-color: $geovation-brand !important;
   color: $geovation-slate-dark !important;
   border: none !important;
-  font-weight: 600 !important;
 
   &:hover,
   &.zeroclipboard-is-hover {
-    background-color: $geovation-brand-dark !important;
-    color: #ffffff !important;
+    background-color: #e59700 !important; // Subtle warm shift
+    color: $geovation-slate-dark !important; // Text stays dark
     box-shadow: none !important;
   }
 
   &:active,
   &.selected {
-    background-color: darken($geovation-brand-dark, 5%) !important;
-    color: #ffffff !important;
+    background-color: #d48a00 !important;
+    color: $geovation-slate-dark !important;
     box-shadow: none !important;
   }
 
@@ -212,40 +230,39 @@ a.skip-to-main:active {
   }
 }
 
-// Secondary / Default Button (Flat Neutral Surface)
+// Secondary / Default Button (Blocky Solid Neutral Surface - No Grey Border)
 .btn:not(.btn-primary):not(.btn-outline) {
-  background-color: $geovation-surface-light !important;
+  background-color: #f4f5f4 !important;
   color: $geovation-slate-dark !important;
-  border: 1px solid #d1d5db !important;
-  font-weight: 500;
+  border: none !important;
 
   &:hover,
   &.zeroclipboard-is-hover {
-    background-color: $geovation-surface-hover !important;
-    border-color: #9ca3af !important;
-    color: $geovation-slate-dark !important;
+    background-color: #e8eae8 !important; // Subtle neutral shift
+    color: $geovation-slate-dark !important; // Text stays dark
     box-shadow: none !important;
   }
 
   &:active,
   &.selected {
-    background-color: darken($geovation-surface-hover, 4%) !important;
+    background-color: #dcdedc !important;
+    color: $geovation-slate-dark !important;
     box-shadow: none !important;
   }
 
   &:focus {
-    outline: 2px solid #9ca3af !important;
+    outline: 2px solid $geovation-slate-dark !important;
     outline-offset: 2px;
   }
 }
 
 // -----------------------------------------------------------------------------
-// Cards: Flat, Clean, No Thin "AI" Borders, No Glow
+// Cards: Blocky, Distinct Geovation Palette Accents, No Thin "AI" Borders
 // -----------------------------------------------------------------------------
 .portal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
   margin: 1.75rem 0 2.25rem;
 }
 
@@ -254,35 +271,43 @@ a.skip-to-main:active {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.25rem;
-  background-color: $geovation-surface-light;
+  padding: 1.5rem 1.35rem;
+  background-color: #fbfaf7;
   border: none !important;
-  border-radius: 6px;
+  border-radius: 0 !important;
+  border-left: 4px solid $geovation-brand !important;
   text-decoration: none !important;
   box-shadow: none !important;
   transform: none !important;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-left-color 0.15s ease;
   color: inherit !important;
 
+  // Individual card color accents from the Geovation brand palette
+  &:nth-child(1) { border-left-color: $geovation-brand !important; }        // Geovation Gold
+  &:nth-child(2) { border-left-color: $geovation-cyan !important; }         // Vibrant Cyan
+  &:nth-child(3) { border-left-color: $geovation-blue !important; }         // OS Navy Blue
+  &:nth-child(4) { border-left-color: $geovation-purple !important; }       // Digital Purple
+  &:nth-child(5) { border-left-color: $geovation-brand-deep !important; }   // Deep Amber
+  &:nth-child(6) { border-left-color: $geovation-brand-dark !important; }   // Sunset Orange
+
   &:hover {
-    background-color: $geovation-surface-hover;
-    border: none !important;
+    background-color: #fff7e7 !important;
     box-shadow: none !important;
     transform: none !important;
     text-decoration: none !important;
 
     .portal-card-title,
     h3 {
-      color: #000000;
+      color: $geovation-slate-dark;
     }
   }
 
   .portal-card-title,
   h3 {
     margin-top: 0;
-    margin-bottom: 0.35rem;
-    font-size: 1.05rem;
-    font-weight: 600;
+    margin-bottom: 0.45rem;
+    font-size: 1.08rem;
+    font-weight: 700;
     color: $geovation-slate-dark;
     line-height: 1.35;
     transition: color 0.15s ease;
@@ -296,20 +321,21 @@ a.skip-to-main:active {
   }
 }
 
-// Repository Cards: Flat & Solid
+// Repository Cards: Blocky Solid Container with OS Navy Accent
 .repo-card {
   margin: 1.25rem 0;
-  padding: 1.15rem 1.25rem;
-  background-color: $geovation-surface-light;
+  padding: 1.25rem 1.35rem;
+  background-color: #f8f9fa;
   border: none !important;
-  border-radius: 6px;
+  border-radius: 0 !important;
+  border-left: 4px solid $geovation-blue !important;
   box-shadow: none !important;
   transform: none !important;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-left-color 0.15s ease;
 
   &:hover {
-    background-color: $geovation-surface-hover;
-    border: none !important;
+    background-color: #fff7e7 !important;
+    border-left-color: $geovation-brand !important;
     box-shadow: none !important;
     transform: none !important;
   }
@@ -321,12 +347,12 @@ a.skip-to-main:active {
     flex-wrap: wrap;
 
     .repo-card-icon {
-      color: $geovation-slate-dark;
+      color: $geovation-blue;
       flex-shrink: 0;
     }
 
     .repo-card-link {
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
       color: #111827;
       text-decoration: underline;
@@ -349,39 +375,44 @@ a.skip-to-main:active {
   .repo-card-details {
     margin-top: 0.5rem;
     padding-top: 0.5rem;
-    border-top: 1px solid $geovation-border;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
     font-size: 0.8rem;
     color: $geovation-slate-muted;
     line-height: 1.45;
   }
 }
 
-// Pill Badges: Flat
+// Badges: Blocky Flat, Sentence Case, Rich Geovation Tones
 .badge {
   display: inline-block;
   padding: 0.2rem 0.55rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  border-radius: 9999px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 0 !important;
+  text-transform: none !important;
+  letter-spacing: normal;
   line-height: 1;
   border: none !important;
 
   &.badge-brand,
   &.badge-teal {
     background-color: $geovation-brand-light;
-    color: $geovation-slate-dark;
+    color: $geovation-brand-deep;
   }
 
   &.badge-blue {
-    background-color: $geovation-support-blue-tint;
-    color: $geovation-support-blue;
+    background-color: $geovation-blue-light;
+    color: $geovation-blue;
   }
 
   &.badge-amber {
-    background-color: $geovation-amber-tint;
-    color: $geovation-amber-dark;
+    background-color: #ffefe6;
+    color: $geovation-brand-dark;
+  }
+
+  &.badge-purple {
+    background-color: $geovation-purple-light;
+    color: $geovation-purple;
   }
 }
 
@@ -428,51 +459,52 @@ figure.highlight > button:focus {
   opacity: 1 !important;
 }
 
-// Inline code
+// Inline code: Flat & clean
 :not(pre, figure) > code {
   border: none !important;
   background-color: #f1f3f5 !important;
   color: #111827 !important;
   padding: 0.18em 0.35em !important;
-  border-radius: 3px !important;
+  border-radius: 0 !important;
   font-size: 0.85em;
   font-family: "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
-// Structured Code Snippet Component
+// Structured Code Snippet Component: Blocky, Solid Dark Header with Gold Accent
 .code-snippet {
-  margin: 1.25rem 0;
+  margin: 1.5rem 0;
   border: none !important;
   box-shadow: none !important;
-  border-radius: 6px;
-  background-color: $geovation-surface-light;
+  border-radius: 0 !important;
+  background-color: #f8f9fa;
   overflow: hidden;
 
   .code-snippet-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.6rem 1rem;
-    background-color: #eef1f4;
-    border-bottom: none !important;
+    padding: 0.7rem 1.15rem;
+    background-color: #191100;
+    border-bottom: 3px solid $geovation-brand !important;
 
     .code-snippet-title {
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: $geovation-slate-dark;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: #ffffff;
+      text-transform: none !important;
     }
 
     .code-snippet-lang {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: $geovation-slate-muted;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: none !important; // Sentence case
+      letter-spacing: normal;
+      color: $geovation-brand;
     }
   }
 
   .code-snippet-desc {
-    padding: 0.65rem 1rem 0;
+    padding: 0.75rem 1.15rem 0;
     margin: 0;
     font-size: 0.85rem;
     color: $geovation-slate-muted;
@@ -487,7 +519,7 @@ figure.highlight > button:focus {
 }
 
 // -----------------------------------------------------------------------------
-// Callouts: Flat, Clean, No Glow, No Outer Borders
+// Callouts: Blocky Banners with Rich Geovation Brand Accents
 // -----------------------------------------------------------------------------
 .callout,
 blockquote.note,
@@ -499,11 +531,11 @@ p.warning,
 blockquote.highlight,
 p.highlight {
   position: relative;
-  margin: 1.25rem 0;
-  padding: 0.85rem 1.15rem;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0 !important;
+  font-size: 0.92rem;
+  line-height: 1.55;
   box-shadow: none !important;
   border: none !important;
 
@@ -520,48 +552,70 @@ p.highlight {
   }
 }
 
-// Note & Highlight Callout (Geovation Warm Gold)
+// Note Callout (Geovation Warm Gold Block)
 blockquote.note,
 p.note,
-blockquote.highlight,
-p.highlight,
 .callout.callout-yellow,
 .callout.callout-green {
-  background-color: $geovation-brand-light !important;
-  border-left: 4px solid $geovation-brand !important;
+  background-color: #fff8e8 !important;
+  border-left: 5px solid $geovation-brand !important;
   color: $geovation-slate-dark !important;
 }
 
-// Important Callout (Clean Blue)
+// Highlight Callout (Geovation Sunset Amber Block)
+blockquote.highlight,
+p.highlight {
+  background-color: #fffaea !important;
+  border-left: 5px solid $geovation-brand-dark !important;
+  color: $geovation-slate-dark !important;
+}
+
+// Important Callout (OS Navy Blue Block)
 blockquote.important,
 p.important,
 .callout.callout-blue {
-  background-color: $geovation-support-blue-tint !important;
-  border-left: 4px solid $geovation-support-blue !important;
-  color: $geovation-slate-dark !important;
+  background-color: #edf5fa !important;
+  border-left: 5px solid $geovation-blue !important;
+  color: #0c2d48 !important;
 }
 
-// Warning Callout (Muted Red)
+// Warning Callout (Muted Red Block)
 blockquote.warning,
 p.warning,
 .callout.callout-red {
   background-color: #fef2f2 !important;
-  border-left: 4px solid #dc2626 !important;
+  border-left: 5px solid #dc2626 !important;
   color: #7f1d1d !important;
 }
 
 // -----------------------------------------------------------------------------
-// Standard Content Lists: Clean, Tidy, No Box Hijack
+// Lists: Stylised Through Background Colours and Indenting (No Double Bullets)
 // -----------------------------------------------------------------------------
 .main-content {
   ul {
-    list-style-type: disc;
-    padding-left: 1.25rem;
-    margin: 0.5rem 0 1rem;
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin: 1rem 0 1.5rem !important;
 
-    li {
-      margin-bottom: 0.35rem;
-      line-height: 1.55;
+    > li {
+      position: relative !important;
+      padding: 0.7rem 1.15rem 0.7rem 1.35rem !important;
+      margin-bottom: 0.45rem !important;
+      background-color: #fbfaf8 !important; // Subtle warm background
+      border-left: 4px solid $geovation-brand !important; // Geovation gold blocky indent accent
+      line-height: 1.55 !important;
+      font-size: 0.92rem;
+      color: $geovation-slate-body;
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background-color: #f5f3ef !important;
+      }
+
+      &::before {
+        content: none !important;
+        display: none !important;
+      }
 
       strong {
         color: $geovation-slate-dark;
@@ -570,12 +624,37 @@ p.warning,
   }
 
   ol {
-    padding-left: 1.25rem;
-    margin: 0.5rem 0 1rem;
+    list-style: none !important;
+    padding-left: 0 !important;
+    counter-reset: geovation-step-counter;
+    margin: 1rem 0 1.5rem !important;
 
-    li {
-      margin-bottom: 0.35rem;
-      line-height: 1.55;
+    > li {
+      position: relative !important;
+      padding: 0.7rem 1.15rem 0.7rem 3rem !important;
+      margin-bottom: 0.45rem !important;
+      background-color: #f8f9fa !important;
+      border-left: 4px solid $geovation-blue !important; // OS Navy blocky accent
+      counter-increment: geovation-step-counter;
+      line-height: 1.55 !important;
+      font-size: 0.92rem;
+      color: $geovation-slate-body;
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background-color: #f0f4f8 !important;
+      }
+
+      &::before {
+        content: counter(geovation-step-counter) !important;
+        position: absolute !important;
+        left: 1.15rem !important;
+        top: 0.7rem !important;
+        font-weight: 700 !important;
+        font-size: 0.88rem !important;
+        color: $geovation-blue !important;
+        margin: 0 !important;
+      }
 
       strong {
         color: $geovation-slate-dark;
@@ -610,33 +689,72 @@ p.warning,
   }
 }
 
-// Tables: Clean & Flat
+// -----------------------------------------------------------------------------
+// Tables: Blocky, Solid Dark Header, Alternating Rows, ZERO Grey Borders
+// -----------------------------------------------------------------------------
 .table-wrapper {
-  border: 1px solid $geovation-border;
-  border-radius: 4px;
-  box-shadow: none;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 1.5rem 0 2.5rem;
+  overflow-x: auto;
   max-height: 70vh;
 
   table {
+    width: 100%;
+    border: none !important;
+    border-collapse: collapse !important;
+
+    thead,
+    tbody,
+    tr,
+    th,
+    td {
+      border: none !important;
+    }
+
     th {
       position: sticky;
       top: 0;
       z-index: 1;
-      background-color: $geovation-surface-light;
-      color: $geovation-slate-dark;
-      font-weight: 600;
-      font-size: 0.85rem;
-      border-bottom: 2px solid $geovation-border;
+      background-color: #191100 !important;
+      color: #ffffff !important;
+      font-family: "Lato", sans-serif !important;
+      font-weight: 700 !important;
+      font-size: 0.825rem !important;
+      text-transform: none !important; // Sentence case
+      letter-spacing: normal !important;
+      padding: 0.85rem 1.15rem !important;
+      border: none !important;
+      border-bottom: 3px solid $geovation-brand !important; // Gold block accent bar
       white-space: nowrap;
     }
 
+    tbody tr {
+      border: none !important;
+
+      &:nth-child(odd) {
+        background-color: #ffffff !important;
+      }
+
+      &:nth-child(even) {
+        background-color: #f9f8f5 !important; // Soft warm block surface
+      }
+
+      &:hover {
+        background-color: #fff7e7 !important; // Geovation warm gold block highlight on hover
+      }
+    }
+
     td {
-      font-size: 0.875rem;
-      border-bottom: 1px solid $geovation-border-light;
-      vertical-align: middle;
+      padding: 0.85rem 1.15rem !important;
+      font-size: 0.875rem !important;
+      color: $geovation-slate-body !important;
+      border: none !important;
+      vertical-align: middle !important;
 
       a[href^="#"] {
-        font-weight: 600;
+        font-weight: 700;
         color: #111827;
         text-decoration: underline;
         text-decoration-color: #d1d5db;
@@ -649,27 +767,20 @@ p.warning,
 
       a[href^="http"] {
         display: inline-block;
-        padding: 0.18rem 0.5rem;
-        font-size: 0.78rem;
-        font-weight: 500;
-        border-radius: 4px;
-        text-decoration: none;
-        background-color: #f1f3f5;
-        color: $geovation-slate-dark;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: $geovation-blue;
+        text-decoration: underline;
+        text-decoration-color: #d1d5db;
+        background: transparent;
         border: none;
-        white-space: nowrap;
-        transition: background-color 0.15s ease;
+        padding: 0;
 
         &:hover {
-          background-color: #e2e6ea;
           color: #000000;
-          text-decoration: none;
+          text-decoration-color: $geovation-brand;
         }
       }
-    }
-
-    tr:hover td {
-      background-color: $geovation-surface-hover;
     }
   }
 }
@@ -685,23 +796,99 @@ kbd {
   color: $geovation-slate-dark;
   background-color: $geovation-surface-light;
   border: 1px solid $geovation-border;
-  border-radius: 3px;
+  border-radius: 0;
   box-shadow: none;
 }
+}
 
-// Mermaid diagrams: Flat & Clean
+// Mermaid diagrams: Custom Geovation Brand Styling
 .mermaid,
 pre.language-mermaid,
 div:has(> svg[id^="mermaid-"]) {
   display: block;
-  margin: 1.5rem auto;
+  margin: 1.75rem auto;
   max-width: 100%;
   overflow-x: auto;
   text-align: center;
   background-color: $geovation-surface-light;
   border: none !important;
-  border-radius: 6px;
-  padding: 1.25rem 1rem;
+  border-radius: 8px;
+  padding: 1.75rem 1.25rem;
+
+  svg {
+    max-width: 100%;
+    height: auto;
+    font-family: "Lato", sans-serif !important;
+
+    // Node Cards: Crisp White with Warm Gold Borders
+    .node rect,
+    .node polygon,
+    .node circle {
+      fill: #ffffff !important;
+      stroke: $geovation-brand !important;
+      stroke-width: 2px !important;
+      rx: 6px !important;
+      ry: 6px !important;
+    }
+
+    // Node Text: Bold, Dark Slate, High Contrast
+    .node .label,
+    .node .label text,
+    span.nodeLabel {
+      font-family: "Lato", sans-serif !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      color: $geovation-slate-dark !important;
+      fill: $geovation-slate-dark !important;
+    }
+
+    // Connectors & Arrows
+    .edgePath .path {
+      stroke: $geovation-brand-dark !important;
+      stroke-width: 2px !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+    }
+
+    // Dotted lines (like A -.-> D)
+    .edgePath .path[style*="stroke-dasharray"] {
+      stroke: $geovation-brand-deep !important;
+      stroke-dasharray: 4, 4 !important;
+    }
+
+    // Arrow markers
+    marker path,
+    .marker {
+      fill: $geovation-brand-dark !important;
+      stroke: $geovation-brand-dark !important;
+    }
+
+    // Edge labels (if any)
+    .edgeLabel {
+      background-color: #ffffff !important;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: "Lato", sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      color: #4b5563 !important;
+      fill: #4b5563 !important;
+    }
+
+    // Clusters / Subgraphs
+    .cluster rect {
+      fill: #f1f3f5 !important;
+      stroke: #e2e8f0 !important;
+      stroke-width: 1px !important;
+      rx: 8px !important;
+    }
+
+    .cluster .label text {
+      font-family: "Lato", sans-serif !important;
+      font-weight: 700 !important;
+      fill: $geovation-slate-dark !important;
+    }
+  }
 }
 
 // Video embeds
@@ -727,19 +914,20 @@ div:has(> svg[id^="mermaid-"]) {
 }
 
 // -----------------------------------------------------------------------------
-// Essential Reading Component: Clean, Flat, Editorial
+// Essential Reading Component: Blocky, Geovation Amber Accent, Sentence Case
 // -----------------------------------------------------------------------------
 .essential-reading {
   margin: 1.5rem 0;
-  padding: 1.15rem 1.25rem;
-  background-color: $geovation-surface-light;
-  border-radius: 6px;
+  padding: 1.25rem 1.35rem;
+  background-color: #fcfbf8;
+  border-radius: 0 !important;
   border: none !important;
+  border-left: 4px solid $geovation-brand-dark !important; // Geovation Sunset Amber accent
   box-shadow: none !important;
   transition: background-color 0.15s ease;
 
   &:hover {
-    background-color: $geovation-surface-hover;
+    background-color: #fff7e7;
   }
 
   .essential-reading-meta {
@@ -751,21 +939,21 @@ div:has(> svg[id^="mermaid-"]) {
 
     .essential-reading-badge {
       display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: none !important; // Sentence case
+      letter-spacing: normal;
       padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      background-color: $geovation-brand-light;
+      border-radius: 0 !important;
+      background-color: $geovation-brand;
       color: $geovation-slate-dark;
       line-height: 1.2;
     }
 
     .essential-reading-source {
       font-size: 0.78rem;
-      color: $geovation-slate-muted;
-      font-weight: 500;
+      color: $geovation-blue;
+      font-weight: 700;
     }
   }
 
@@ -773,8 +961,8 @@ div:has(> svg[id^="mermaid-"]) {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.98rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
     color: #111827;
     text-decoration: underline;
     text-decoration-color: #d1d5db;
@@ -782,11 +970,11 @@ div:has(> svg[id^="mermaid-"]) {
 
     &:hover {
       color: #000000;
-      text-decoration-color: #111827;
+      text-decoration-color: $geovation-brand-dark;
     }
 
     .essential-reading-icon {
-      color: #6b7280;
+      color: $geovation-brand-dark;
       flex-shrink: 0;
     }
   }
@@ -800,15 +988,16 @@ div:has(> svg[id^="mermaid-"]) {
 }
 
 // -----------------------------------------------------------------------------
-// Catalist Pages: Simple, Graceful, Elegant
+// Catalist Pages: Blocky Info Bar, Sentence Case, Rich Accents
 // -----------------------------------------------------------------------------
 .catalist-metadata {
   list-style: none !important;
-  padding: 0.85rem 1.15rem !important;
+  padding: 0.85rem 1.25rem !important;
   margin: 0.75rem 0 2rem !important;
-  background-color: $geovation-surface-light !important;
-  border-radius: 6px !important;
+  background-color: #fcfbf8 !important;
+  border-radius: 0 !important;
   border: none !important;
+  border-left: 4px solid $geovation-brand !important; // Geovation Gold Accent
   display: flex !important;
   flex-wrap: wrap !important;
   gap: 0.4rem 1.5rem !important;
@@ -825,22 +1014,25 @@ div:has(> svg[id^="mermaid-"]) {
 
     strong {
       color: $geovation-slate-dark !important;
-      font-weight: 600 !important;
-      font-size: 0.74rem !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.04em !important;
+      font-weight: 700 !important;
+      font-size: 0.78rem !important;
+      text-transform: none !important; // Sentence case
+      letter-spacing: normal !important;
     }
 
     a {
-      color: #111827 !important;
-      font-weight: 500 !important;
+      color: $geovation-blue !important;
+      font-weight: 700 !important;
       text-decoration: underline !important;
       text-decoration-color: #d1d5db !important;
 
       &:hover {
         color: #000000 !important;
-        text-decoration-color: #111827 !important;
+        text-decoration-color: $geovation-brand !important;
       }
+    }
+  }
+}
     }
   }
 }
