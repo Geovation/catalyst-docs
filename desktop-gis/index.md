@@ -15,9 +15,13 @@ Before writing a line of backend code, desktop GIS tools like [QGIS](https://qgi
 
 [QGIS](https://qgis.org/) is the open-source industry standard desktop GIS.
 
+Need a sample layer to explore? [Geofabrik's UK OpenStreetMap downloads](https://download.geofabrik.de/europe/united-kingdom.html) link to national PBF data and smaller regional extracts, with GIS-ready formats where available. Check ODbL licensing and attribution requirements.
+
 - **Sanity check data:** Drag and drop GeoJSON, Shapefiles, or GeoPackages to verify real-world alignment.
 - **Inspect schemas:** Review column names, data types, and null counts before designing database tables.
 - **Reproject:** Convert layers between British National Grid (`EPSG:27700`) in metres and Web Mercator (`EPSG:3857`).
+
+For a small selection of features rather than a whole extract, use [Overpass Turbo](https://overpass-turbo.eu/) to query OpenStreetMap tags in a local area and export GeoJSON to inspect in QGIS. Use regional extracts instead of the public query service for large bulk downloads.
 
 ## Command-line one-liners: GDAL and OGR
 

@@ -1,13 +1,12 @@
 {% assign repo_url = 'https://github.com/' | append: include.repo %}
 {% assign source_url = include.url | default: repo_url %}
 {% assign default_docs_url = repo_url | append: '#readme' %}
-{% assign default_tests_url = repo_url | append: '/actions' %}
 <div class="repo-card">
-  <div class="repo-card-meta">External GitHub repository &middot; {{ include.repo | escape }}</div>
+  <div class="repo-card-meta">GitHub repository</div>
   <div class="repo-card-header">
     <svg class="repo-card-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"></path></svg>
     <a href="{{ source_url | escape }}" class="repo-card-link" target="_blank" rel="noopener noreferrer">
-      {{ include.title | default: include.repo }}
+      {{ include.title | default: include.repo }} &nearr;
     </a>
     {% if include.tag %}
     <span class="badge badge-brand">{{ include.tag }}</span>
@@ -16,23 +15,20 @@
   {% if include.description %}
   <p class="repo-card-desc">{{ include.description }}</p>
   {% endif %}
-  <div class="repo-card-actions" aria-label="Repository links">
+  <div class="repo-card-actions">
     <a href="{{ include.docs_url | default: default_docs_url | escape }}" target="_blank" rel="noopener noreferrer">Documentation &nearr;</a>
-    <a href="{{ include.tests_url | default: default_tests_url | escape }}" target="_blank" rel="noopener noreferrer">Tests &amp; checks &nearr;</a>
+    {% if include.tests_url %}
+    <a href="{{ include.tests_url | escape }}" target="_blank" rel="noopener noreferrer">Tests &nearr;</a>
+    {% endif %}
     {% if include.demo_url %}
     <a href="{{ include.demo_url | escape }}" target="_blank" rel="noopener noreferrer">Try live demo &nearr;</a>
     {% endif %}
-    <a href="{{ repo_url }}/issues/new/choose" target="_blank" rel="noopener noreferrer">Raise an issue &nearr;</a>
-    <a href="{{ repo_url }}/fork" target="_blank" rel="noopener noreferrer">Fork &nearr;</a>
-    <a href="{{ repo_url }}/stargazers" target="_blank" rel="noopener noreferrer">Stars &nearr;</a>
   </div>
+  {% if include.license %}
   <p class="repo-card-license">
-    {% if include.license %}
     Code licence: <a href="{{ repo_url }}/blob/HEAD/LICENSE" target="_blank" rel="noopener noreferrer">{{ include.license | escape }} &nearr;</a>
-    {% else %}
-    Code licence: not declared. Check with the maintainers before reusing.
-    {% endif %}
   </p>
+  {% endif %}
   {% if include.details %}
   <div class="repo-card-details">{{ include.details }}</div>
   {% endif %}

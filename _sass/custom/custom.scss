@@ -20,6 +20,20 @@ body {
   color: $geovation-slate-body;
 }
 
+body :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid $geovation-blue !important;
+  outline-offset: 2px;
+}
+
+h4,
+.text-delta,
+.nav-category,
+.label,
+.text-uppercase {
+  text-transform: none !important;
+  letter-spacing: normal;
+}
+
 // Clean links: high contrast, no green, subtle underline
 a {
   color: #111827;
@@ -419,7 +433,7 @@ a.skip-to-main:active {
   &.badge-brand,
   &.badge-teal {
     background-color: $geovation-brand-light;
-    color: $geovation-brand-deep;
+    color: $geovation-amber-dark;
   }
 
   &.badge-blue {
@@ -556,6 +570,27 @@ figure.highlight > button:focus {
 // -----------------------------------------------------------------------------
 // Callouts: Blocky Banners with Rich Geovation Brand Accents
 // -----------------------------------------------------------------------------
+.main-content {
+  @each $callout in note, important, warning, new, highlight {
+    p.#{$callout},
+    blockquote.#{$callout} {
+      &::before,
+      > .#{$callout}-title {
+        text-transform: none !important;
+        color: inherit;
+      }
+    }
+
+    p.#{$callout}-title,
+    blockquote.#{$callout}-title {
+      > p:first-child {
+        text-transform: none !important;
+        color: inherit;
+      }
+    }
+  }
+}
+
 .callout,
 blockquote.note,
 p.note,
@@ -694,6 +729,27 @@ p.warning,
       strong {
         color: $geovation-slate-dark;
       }
+    }
+  }
+
+  .child-page-toc {
+    > li,
+    > li:hover {
+      background-color: transparent !important;
+    }
+
+    .child-page-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: $geovation-slate-dark;
+    }
+
+    .child-page-summary {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: $geovation-slate-muted;
     }
   }
 
@@ -838,6 +894,7 @@ kbd {
 // Mermaid diagrams: Custom Geovation Brand Styling
 .mermaid,
 pre.language-mermaid,
+.main-content code.language-mermaid,
 div:has(> svg[id^="mermaid-"]) {
   display: block;
   margin: 1.75rem auto;
@@ -849,6 +906,11 @@ div:has(> svg[id^="mermaid-"]) {
   border-radius: 8px;
   padding: 1.75rem 1.25rem;
 
+  &.language-mermaid {
+    padding: 1.75rem 1.25rem !important;
+    white-space: pre;
+  }
+
   svg {
     max-width: 100%;
     height: auto;
@@ -859,7 +921,7 @@ div:has(> svg[id^="mermaid-"]) {
     .node polygon,
     .node circle {
       fill: #ffffff !important;
-      stroke: $geovation-brand !important;
+      stroke: $geovation-amber-dark !important;
       stroke-width: 2px !important;
       rx: 6px !important;
       ry: 6px !important;
@@ -878,7 +940,7 @@ div:has(> svg[id^="mermaid-"]) {
 
     // Connectors & Arrows
     .edgePath .path {
-      stroke: $geovation-brand-dark !important;
+      stroke: $geovation-amber-dark !important;
       stroke-width: 2px !important;
       stroke-linecap: round !important;
       stroke-linejoin: round !important;
@@ -886,15 +948,15 @@ div:has(> svg[id^="mermaid-"]) {
 
     // Dotted lines (like A -.-> D)
     .edgePath .path[style*="stroke-dasharray"] {
-      stroke: $geovation-brand-deep !important;
+      stroke: $geovation-amber-dark !important;
       stroke-dasharray: 4, 4 !important;
     }
 
     // Arrow markers
     marker path,
     .marker {
-      fill: $geovation-brand-dark !important;
-      stroke: $geovation-brand-dark !important;
+      fill: $geovation-amber-dark !important;
+      stroke: $geovation-amber-dark !important;
     }
 
     // Edge labels (if any)

@@ -15,6 +15,8 @@ Here is a practical look at the stages, what you can do at each step, and how we
 
 ```mermaid
 flowchart LR
+    accTitle: Data licensing progression
+    accDescr: Move from prototyping with sample data and developer licences, through pilots and volume estimates, to commercial production agreements.
     A[Stage 1: Prototyping] --> B[Stage 2: Validation & pilots]
     B --> C[Stage 3: Commercial launch]
     A -.-> D[Sample data & developer licences]

@@ -10,7 +10,11 @@ defaults:
       type: pages
     values:
       layout: default
-  # Keep summaries for synced Catalist pages outside the generated Markdown.
+  # Keep navigation labels and summaries outside the synced Catalist Markdown.
+  - scope:
+      path: "catalist/index.md"
+    values:
+      nav_title: "Catalist (data directory)"
   - scope:
       path: "catalist/Addressing.md"
     values:
@@ -97,7 +101,7 @@ nav_external_links:
   - title: Geovation GitHub
     url: https://github.com/geovation
 
-footer_content: 'CatalyST is maintained by the <a href="https://geovation.uk/tech-and-data/tech-team/">Geovation Tech Team</a>. Distributed under the <a href="https://github.com/geovation/catalyst-docs/blob/main/LICENSE">MIT license</a>.'
+footer_content: 'CatalyST is maintained by the <a href="https://geovation.uk/tech-and-data/tech-team/">Geovation Tech Team</a>.'
 
 last_edit_timestamp: true # show or hide edit time - page must have `last_modified_date` defined in the frontmatter
 last_edit_time_format: "%b %e %Y at %I:%M %p" # uses ruby's time format: https://ruby-doc.org/stdlib-2.7.0/libdoc/time/rdoc/Time.html

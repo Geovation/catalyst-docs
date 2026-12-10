@@ -1,5 +1,5 @@
 ---
-title: GB Places Index
+title: GB name index
 summary: "Try live place-name search and use the lightweight client-side JavaScript library."
 parent: Tools and guides
 nav_order: 4
@@ -7,9 +7,9 @@ has_children: false
 published: true
 ---
 
-# GB Places Index
+# GB name index
 
-**GB Places Index** (GB Name Index) combines Ordnance Survey [OS Open Names](https://www.ordnancesurvey.co.uk/products/os-open-names) and [Overture Maps Places](https://overturemaps.org/) into one searchable index of place names across Great Britain.
+**GB name index** combines Ordnance Survey [OS Open Names](https://www.ordnancesurvey.co.uk/products/os-open-names) and [Overture Maps Places](https://overturemaps.org/) into one searchable index of place names across Great Britain.
 
 It is built by the Geovation Tech Team for startups and developers who need instant place search or place-name autocompletion without paying commercial geocoding fees or maintaining backend search servers.
 
@@ -22,14 +22,14 @@ It is built by the Geovation Tech Team for startups and developers who need inst
   demo_url="https://geovation.github.io/gb-name-index/harness/"
   tests_url="https://github.com/Geovation/gb-name-index/actions/workflows/test.yml"
   description="Client-side Great Britain place name index combining OS Open Names and Overture Places. No API keys, no backend servers, zero monthly hosting costs."
-  details="Code is MIT licensed; OS and Overture source data have separate attribution and licensing terms."
+  details="OS and Overture source data have separate attribution and licensing terms."
 %}
 
 ## Try a live place search
 
 {% include place_search.html %}
 
-## Why use GB Places Index?
+## Why use GB name index?
 
 - **Zero backend infrastructure**: Searches load a manifest and small JSON shards from a public, static index hosted on GitHub Pages.
 - **No API keys or quotas**: Build prototypes and public apps without third-party rate limits, API keys, or surprise invoices.
@@ -38,9 +38,9 @@ It is built by the Geovation Tech Team for startups and developers who need inst
 
 ## Quick links
 
-- **Interactive Search Harness**: Test place queries live in the [GB Name Index Search Harness](https://geovation.github.io/gb-name-index/harness/).
-- **Project Documentation**: [geovation.github.io/gb-name-index](https://geovation.github.io/gb-name-index/)
-- **GitHub Repository**: [github.com/Geovation/gb-name-index](https://github.com/Geovation/gb-name-index)
+- **Interactive search harness**: Test place queries live in the [GB name index search harness](https://geovation.github.io/gb-name-index/harness/).
+- **Project documentation**: [geovation.github.io/gb-name-index](https://geovation.github.io/gb-name-index/)
+- **GitHub repository**: [github.com/Geovation/gb-name-index](https://github.com/Geovation/gb-name-index)
 
 ## Installing the JavaScript library
 
@@ -53,7 +53,7 @@ Install a versioned client package directly from GitHub:
   code="npm install @geovation/gb-name-index@github:Geovation/gb-name-index#v1.0.0"
 %}
 
-## JavaScript example: Prefix place search
+## JavaScript example: prefix place search
 
 You can query the index directly from your web application or backend Node.js service:
 

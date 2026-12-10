@@ -24,6 +24,8 @@ HM Land Registry (HMLR) tracks land and property ownership across England and Wa
 - Links title numbers directly to Unique Property Reference Numbers (UPRNs) and physical addresses.
 - **UPRN as a spine**: Make the UPRN your primary identifier across property tables. It lets you connect titles, Ordnance Survey (OS) NGD addresses, Energy Performance Certificate (EPC) ratings, and planning records without having to wrestle with fuzzy address matching.
 
+For energy-efficiency enrichment, the government's [energy performance of buildings data service](https://get-energy-performance-data.communities.gov.uk/) provides EPC and Display Energy Certificate bulk downloads and an API for England and Wales; registration is required. For planning context in England, use the [MHCLG Planning Data Platform](https://www.planning.data.gov.uk/) to explore conservation areas, listed buildings, and brownfield land through its map, downloads, or API.
+
 ### Price Paid Data (PPD)
 
 - An open dataset tracking residential property sales in England and Wales sold for full market value since 1995.

@@ -67,21 +67,21 @@ Come to us with questions on any of these:
 
 ### Geospatial
 
-- **PostgreSQL / PostGIS**: Spatial schemas, indexing, and spatial queries.
-- **QGIS**: Data sanity checks, inspecting geometries, prototyping styles, and testing Web Map Service (WMS) and Web Feature Service (WFS) feeds.
-- **DuckDB**: Fast, in-process spatial SQL on local GeoJSON, Shapefiles, and Parquet.
-- **Vector tiles**: High-performance client-side map rendering and serverless tile archives.
-- **MapLibre (MapLibre GL JS / Native)**: Open-source vector mapping for web and mobile.
-- **GeoPandas**: Python spatial data wrangling, joins, and analysis.
-- **GeoDjango**: Spatial web apps and ORM models.
-- **GDAL / OGR (Geospatial Data Abstraction Library)**: Command-line format conversion, reprojection, and clipping.
+- **[PostgreSQL](https://www.postgresql.org/docs/current/) / [PostGIS](https://postgis.net/documentation/)**: Spatial schemas, indexing, and spatial queries.
+- **[QGIS](https://qgis.org/)**: Data sanity checks, inspecting geometries, prototyping styles, and testing Web Map Service (WMS) and Web Feature Service (WFS) feeds.
+- **[DuckDB](https://duckdb.org/docs/stable/extensions/spatial/overview)**: Fast, in-process spatial SQL on local GeoJSON, Shapefiles, and Parquet.
+- **[Vector tiles](https://mapbox.github.io/vector-tile-spec/)**: High-performance client-side map rendering and serverless [PMTiles archives](https://docs.protomaps.com/pmtiles/).
+- **MapLibre ([GL JS](https://maplibre.org/maplibre-gl-js/docs/) / [Native](https://maplibre.org/maplibre-native/docs/book/))**: Open-source vector mapping for web and mobile.
+- **[GeoPandas](https://geopandas.org/en/stable/)**: Python spatial data wrangling, joins, and analysis.
+- **[GeoDjango](https://docs.djangoproject.com/en/stable/ref/contrib/gis/)**: Spatial web apps and ORM models.
+- **[GDAL / OGR (Geospatial Data Abstraction Library)](https://gdal.org/en/stable/)**: Command-line format conversion, reprojection, and clipping.
 
 ### Underlying tech
 
-- **Node.js & TypeScript**: REST and GraphQL APIs, frontend apps (React, Vue, Next.js), and Turf.js.
-- **Python**: APIs with FastAPI, Flask, or Django, plus automated data pipelines.
-- **SQL & relational modeling**: Clean data schemas, and indexing
-- **Cloud hosting**: Practical architectures on AWS and Azure.
+- **[Node.js](https://nodejs.org/en/learn/) & [TypeScript](https://www.typescriptlang.org/docs/)**: REST and GraphQL APIs, frontend apps ([React](https://react.dev/), [Vue](https://vuejs.org/guide/introduction.html), [Next.js](https://nextjs.org/docs)), and [Turf.js](https://turfjs.org/docs/).
+- **[Python](https://www.python.org/doc/)**: APIs with [FastAPI](https://fastapi.tiangolo.com/), [Flask](https://flask.palletsprojects.com/en/stable/), or [Django](https://docs.djangoproject.com/en/stable/), plus automated data pipelines.
+- **[SQL & relational modeling](https://www.postgresql.org/docs/current/ddl.html)**: Clean data schemas and indexing.
+- **Cloud hosting**: Practical architectures on [AWS](https://aws.amazon.com/architecture/) and [Azure](https://learn.microsoft.com/en-us/azure/architecture/).
 
 ## Getting the most from your clinic
 

@@ -19,6 +19,8 @@ These patterns describe approaches to common problems when working with geospati
 
 ```mermaid
 flowchart LR
+    accTitle: Address-driven enrichment
+    accDescr: Resolve user input to a location identifier, retrieve geometry and contextual attributes, then combine them in a location record.
     A[Free-form user input] --> B[Address lookup service]
     B --> C[Standard location ID]
     C --> D[Boundary & geometry]
@@ -43,6 +45,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    accTitle: Multi-criteria asset scoring
+    accDescr: Retrieve intrinsic, proximity, and regulatory attributes for each asset, apply a scoring function, and rank the results.
     A[Asset inventory] --> B[Attribute retrieval]
     B --> C[Intrinsic attributes]
     B --> D[Proximity & context data]
@@ -66,6 +70,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    accTitle: Spatial eligibility filtering
+    accDescr: Evaluate a selected geography against zone rules, reference layers, and attribute thresholds, then explain its eligibility.
     A[User selects geography] --> B[Spatial rule engine]
     C[Eligibility criteria: Zone rules] --> B
     D[Reference layers: Boundaries, Designations] --> B
@@ -89,6 +95,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    accTitle: Two-stage spatial filtering
+    accDescr: Apply fast attribute exclusions to create a shortlist before running geometric operations and producing the final filtered set.
     A[Full candidate set] --> B[Attribute filter]
     B --> |fast exclusions| C[Shortlist]
     C --> D[Geometric operations]
@@ -112,6 +120,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    accTitle: Isochrone-based proximity analysis
+    accDescr: Generate a travel-time polygon, join nearby points of interest, and calculate a weighted accessibility score.
     A[Asset location] --> B[Routing/connectivity engine]
     B --> C[Travel-time polygon]
     D[Points of interest inventory] --> E[Spatial join]
@@ -134,6 +144,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    accTitle: Database-driven legacy service migration
+    accDescr: Move clients from legacy services to a new API that uses the same database and response schema.
     A[Clients] --> B[New unified API service]
     A -.-> C[Legacy services]
     B --> D[(Database)]

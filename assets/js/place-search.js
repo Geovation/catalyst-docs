@@ -18,7 +18,7 @@ form.addEventListener("submit", async function (event) {
 
   button.disabled = true;
   results.setAttribute("aria-busy", "true");
-  status.textContent = "Searching the live GB Name Index...";
+  status.textContent = "Searching the live GB name index...";
   try {
     const { search } = await import("https://geovation.github.io/gb-name-index/client/index.js");
     const places = await search(query, { previewLimit: 5, signal: AbortSignal.timeout(15000) });
@@ -46,7 +46,7 @@ form.addEventListener("submit", async function (event) {
       status.textContent = `Showing ${Math.min(places.length, 5)} results for "${query}".${more ? " Refine your search to see more specific matches." : ""}`;
     }
   } catch (error) {
-    console.error("GB Name Index search failed:", error);
+    console.error("GB name index search failed:", error);
     status.textContent = "The live index could not be reached. Please try again or open the full search harness below.";
   } finally {
     button.disabled = false;

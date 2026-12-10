@@ -19,11 +19,9 @@ Geovation works with the **Department for Environment, Food and Rural Affairs (D
 - Supported by NERC and SAC: satellite viewer, APIs, and data downloads (Sentinel, Landsat, land cover, climate metrics).
 - Great for tracking vegetation health (NDVI), soil moisture, flood extents, and land use changes.
 
-### Defra Data Services and National Data Library
+### Defra data services
 
-- **Defra portal:** [environment.data.gov.uk](https://environment.data.gov.uk/)
-- **National Data Library:** [data.gov.uk](https://data.gov.uk/)
-- Home to Environment Agency flood warnings and risk models, river catchment ecology, and soil classifications.
+Use the [Defra Data Services Platform](https://environment.data.gov.uk/) when screening sites for environmental risks or planning land use. It brings together flood warnings and risk models, river catchment ecology, soil classifications, habitats, and LiDAR.
 
 ### NERC science data
 

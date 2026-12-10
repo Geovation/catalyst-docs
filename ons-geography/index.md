@@ -23,7 +23,7 @@ Once you map a postcode or coordinate to an ONS code, you instantly unlock:
 
 Wrangling multi-gigabyte national postcode lookup tables can really drag down early development. To get you up and running without setting up massive database dumps, we've built a few open-source shortcuts:
 
-Need to search place names, towns, or localities rather than postcodes? Check out our [GB Places Index guide]({{ site.baseurl }}/gb-places-index/), which combines OS Open Names and Overture Places into a client-side search library with zero backend hosting costs.
+Need to search place names, towns, or localities rather than postcodes? Check out our [GB name index guide]({{ site.baseurl }}/gb-places-index/), which combines OS Open Names and Overture Places into a client-side search library with zero backend hosting costs.
 
 {% include repo_card.html
   repo="Geovation/catalyst-ons-geographies-db"

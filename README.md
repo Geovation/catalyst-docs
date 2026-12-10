@@ -19,7 +19,7 @@ The developer and data portal created by the [Geovation](https://geovation.uk/) 
   - `basemaps/` — Practical guide to vector vs raster basemaps and hosting OS Open Zoomstack with catalyst-open-zoomstack.
   - `os-ngd-apis/` — OS NGD API query patterns and Murray's Catalyst wrappers.
   - `ons-geography/` — UK statistical boundaries, postcode lookups, and proxy APIs.
-  - `gb-places-index/` — GB Places Index tool and client-side JavaScript library.
+  - `gb-places-index/` — GB name index tool and client-side JavaScript library.
   - `desktop-gis/` — QGIS quickstart and GDAL/OGR conversion one-liners.
   - `code-examples/` — Direct links to individual Python labs in Geovation/code_examples_labs, without copying their code.
   - `patterns/` — Example workflows for prototypes and proofs of concept with Mermaid diagrams.
@@ -79,6 +79,8 @@ published: true
 
 Use the theme's built-in child-page table of contents on section landing pages rather than duplicating its links in the page content. Add a concise `summary` to each child page's frontmatter to show its description beside the link. For synced Catalist pages, set summaries using path-scoped frontmatter defaults in `_config.yml` so the sync cannot overwrite them.
 
+The local child-navigation include preserves the theme's page discovery and ordering, displaying numbered links with prominent titles and muted descriptions below. Set `nav_title` to customise a sidebar label without changing the page's `title` or its children's `parent` values. For synced pages, keep `nav_title` in path-scoped defaults alongside the summaries.
+
 ### Video embeds
 
 ```liquid
@@ -107,11 +109,11 @@ Display GitHub repositories as styled cards without raw HTML:
 - `details` (optional): Extra deployment or hosting guidance shown in a secondary footer.
 - `url` (optional): Override target URL. Defaults to `https://github.com/{{ repo }}`.
 - `docs_url` (optional): Documentation link. Defaults to the repository README.
-- `tests_url` (optional): Test suite or checks link. Defaults to GitHub Actions; this does not imply a repository has automated tests.
+- `tests_url` (optional): A verified test suite or workflow. Shown only when supplied.
 - `demo_url` (optional): A deployed demo or interactive test harness, when the project provides one.
 - `license` (optional): Verified code licence name, linked to `LICENSE` on the default branch. Omit when no licence is declared; do not infer a licence from the repository being public.
 
-Cards identify the external GitHub repository and include documentation, tests/checks, issue, fork, and star links. Source-data licences may differ from the code licence.
+Cards identify the external GitHub repository and include documentation, optional tests, and an optional live demo. Show a verified code licence once; keep deployment guidance or separate source-data terms in `details`.
 
 ### Code snippets with title and description
 
@@ -146,8 +148,13 @@ curl -s "https://api.os.uk/search/places/v1/postcode?postcode=EC1V1JN&key=$OS_AP
 ### Progressive enhancement
 
 - Catalist pages are synced from another repository. `assets/js/catalist.js` recognises metadata labels and groups each dataset heading, description, and metadata into a `.catalist-entry` card. Style these hooks locally rather than editing synced Markdown; the original content and anchors remain usable without JavaScript.
-- The GB Places Index page includes a small live search. `assets/js/place-search.js` loads the project's published browser client only when a search is submitted, shows up to five results, and reports empty/error states. No API keys or backend are needed. Keep data attribution visible and review it when the source-data edition changes. The full harness link remains available without JavaScript.
+- The GB name index page includes a small live search. `assets/js/place-search.js` loads the project's published browser client only when a search is submitted, shows up to five results, and reports empty/error states. No API keys or backend are needed. Keep data attribution visible and review it when the source-data edition changes. The full harness link remains available without JavaScript.
 - The Code examples page links to each lab on the upstream default branch (`master`). Update the index when scripts are added, renamed, or removed upstream; do not copy the scripts into this site.
+- `assets/js/accessibility.js` makes overflowing code blocks, diagrams, and tables keyboard-focusable and updates them as the layout resizes. It preserves author-supplied tab order.
+
+## Accessibility checks
+
+Check every built page with WCAG 2.2 A/AA automated rules at desktop and mobile widths. Also check keyboard navigation, visible focus, scrollable code/tables, text contrast, reflow, and live-search announcements. Automated results alone do not establish full accessibility conformance; review flagged manual checks and assistive-technology behavior separately.
 
 ## Local preview
 

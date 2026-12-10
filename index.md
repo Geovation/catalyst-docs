@@ -10,9 +10,7 @@ published: true
 
 **CatalyST** is the developer and data portal from the [Geovation Tech Team](https://geovation.uk/tech-and-data/tech-team/).
 
-It's our slightly nerdy double pun: a **Catalyst** for **St**artups, and the home of our **Cata-list** dataset directory.
-
-We help founders build products on location, land, environmental, and property data. Geovation is supported by five core partners:
+We help founders build products on location, land, environmental, and property data. Geovation is supported by partners:
 
 - [Ordnance Survey](https://www.ordnancesurvey.co.uk/): Great Britain's national mapping agency
 - [HM Land Registry](https://www.gov.uk/government/organisations/land-registry): Land and property ownership across England and Wales

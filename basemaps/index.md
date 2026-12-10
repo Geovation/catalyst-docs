@@ -39,6 +39,8 @@ Your basemap gives a context to everything you plot on top of it. Picking betwee
 - Pair with OpenMapTiles, Protomaps, or open tile endpoints.
 - No vendor lock-in, zero tracking, Mapbox style spec compatible. [maplibre.org](https://maplibre.org/).
 
+For source layers to overlay or turn into your own tiles, [Overture Maps](https://overturemaps.org/) provides open buildings, places, and transportation data. Check the theme-specific licences and attribution before combining sources.
+
 ### Mapbox
 
 - Commercial mapping with the Mapbox Studio editor.

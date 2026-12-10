@@ -5,11 +5,11 @@
     fontSize: "13px",
     darkMode: false,
     primaryColor: "#ffffff",
-    primaryBorderColor: "#f7a70b",
+    primaryBorderColor: "#92400e",
     primaryTextColor: "#191100",
-    lineColor: "#f56f0e",
+    lineColor: "#92400e",
     secondaryColor: "#fff7e7",
-    secondaryBorderColor: "#f7a70b",
+    secondaryBorderColor: "#92400e",
     secondaryTextColor: "#191100",
     tertiaryColor: "#f8f9fa",
     tertiaryBorderColor: "#e9ecef",
@@ -17,7 +17,7 @@
     clusterBkg: "#f1f3f5",
     clusterBorder: "#e2e8f0",
     edgeLabelBackground: "#ffffff",
-    nodeBorder: "#f7a70b",
+    nodeBorder: "#92400e",
     mainBkg: "#ffffff"
   },
   flowchart: {
