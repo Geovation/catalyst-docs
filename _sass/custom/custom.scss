@@ -799,7 +799,6 @@ kbd {
   border-radius: 0;
   box-shadow: none;
 }
-}
 
 // Mermaid diagrams: Custom Geovation Brand Styling
 .mermaid,
@@ -1030,9 +1029,6 @@ div:has(> svg[id^="mermaid-"]) {
         color: #000000 !important;
         text-decoration-color: $geovation-brand !important;
       }
-    }
-  }
-}
     }
   }
 }
