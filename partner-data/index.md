@@ -1,5 +1,6 @@
 ---
 title: Partner data
+portal_summary: "Data access pathways for Ordnance Survey, HM Land Registry, Defra, NERC, and Satellite Applications Catapult."
 nav_order: 5
 has_children: true
 published: true

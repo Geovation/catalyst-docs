@@ -1,5 +1,6 @@
 ---
 title: Working with the tech team
+portal_summary: "Book 30 minutes 1:1 with our developers for architecture advice, data selection, and hands-on guidance."
 nav_order: 4
 has_children: false
 published: true

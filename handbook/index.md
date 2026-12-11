@@ -1,5 +1,6 @@
 ---
 title: Startup tech handbook
+portal_summary: "Essential guide for founders: partner data access, property identifiers (UPRNs), and technical foundations."
 nav_order: 3
 has_children: false
 published: true

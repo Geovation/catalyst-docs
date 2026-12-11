@@ -15,6 +15,7 @@ defaults:
       path: "catalist/index.md"
     values:
       nav_title: "Catalist (data directory)"
+      portal_summary: "Our curated, theme-by-theme directory of government, open, and commercial geospatial datasets."
   - scope:
       path: "catalist/Addressing.md"
     values:

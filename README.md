@@ -21,9 +21,9 @@ The developer and data portal created by the [Geovation](https://geovation.uk/) 
   - `ons-geography/` — UK statistical boundaries, postcode lookups, and proxy APIs.
   - `gb-places-index/` — GB name index tool and client-side JavaScript library.
   - `desktop-gis/` — QGIS quickstart and GDAL/OGR conversion one-liners.
-  - `code-examples/` — Direct links to individual Python labs in Geovation/code_examples_labs, without copying their code.
   - `patterns/` — Example workflows for prototypes and proofs of concept with Mermaid diagrams.
   - `glossary/` — Plain-English startup definitions for geospatial acronyms, coordinates, and property terms.
+  - `code-examples/` — Direct links to individual Python labs in Geovation/code_examples_labs, without copying their code.
 
 ## Brand and style guidelines
 
@@ -80,6 +80,8 @@ published: true
 Use the theme's built-in child-page table of contents on section landing pages rather than duplicating its links in the page content. Add a concise `summary` to each child page's frontmatter to show its description beside the link. For synced Catalist pages, set summaries using path-scoped frontmatter defaults in `_config.yml` so the sync cannot overwrite them.
 
 The local child-navigation include preserves the theme's page discovery and ordering, displaying numbered links with prominent titles and muted descriptions below. Set `nav_title` to customise a sidebar label without changing the page's `title` or its children's `parent` values. For synced pages, keep `nav_title` in path-scoped defaults alongside the summaries.
+
+Home page cards use the same `nav_order` and parent relationships as the sidebar. Add `portal_summary` to a top-level page or its child to include it; a child's parent must also have a card. For synced Catalist pages, set this in the path-scoped defaults instead of editing the synced Markdown.
 
 ### Video embeds
 

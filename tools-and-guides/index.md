@@ -1,5 +1,6 @@
 ---
 title: Tools and guides
+portal_summary: "Basemaps, OS NGD API wrappers, ONS lookup tools, and Desktop GIS cheat sheets."
 nav_order: 6
 has_children: true
 published: true
