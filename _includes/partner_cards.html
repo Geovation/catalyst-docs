@@ -1,0 +1,11 @@
+<div class="partner-grid">
+  {% for partner in site.data.partners %}
+  <a class="partner-card partner-card--{{ partner.brand | escape }}" href="{{ partner.url | escape }}">
+    <span class="partner-card-logo"><img src="{{ partner.logo | escape }}" alt="" loading="lazy"></span>
+    <span class="partner-card-content">
+      <span class="partner-card-title">{{ partner.name | escape }}</span>
+      <span class="partner-card-description">{{ partner.description | escape }}</span>
+    </span>
+  </a>
+  {% endfor %}
+</div>

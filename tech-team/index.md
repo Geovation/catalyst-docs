@@ -22,6 +22,11 @@ We work with founders in good faith and in confidence. We don't usually sign non
 
 Geovation is an open ecosystem, and we can introduce you to other members of the community when that's helpful. We can discuss what you're comfortable sharing before making an introduction.
 
+<figure class="editorial-figure">
+  <img src="https://geovation.uk/wp-content/smush-webp/2023/06/20230615_173052-scaled.jpg.webp" alt="A glass globe trophy for the 2023 Geospatial Innovation Awards." loading="lazy">
+  <figcaption>Celebrating geospatial innovation: <a href="https://geovation.uk/insights/introducing-our-award-winners/">meet the 2023 award winners</a>.</figcaption>
+</figure>
+
 ### Tech clinics
 
 Tech clinics are free 30-minute 1:1 sessions with someone on the team. They're an informal sounding board for whatever you're wrestling with right now:
@@ -69,6 +74,13 @@ We don't sell software and we don't have vendor quotas. Whether an open-source l
 - **API integration**: Working with OS APIs, handling rate limits, and caching strategies.
 - **Cloud & hosting**: Deployment advice for AWS, Azure, and Docker setups.
 - **Industry connections**: Introducing founders to technical leads and domain specialists inside OS, Land Registry, and government departments.
+
+{% include essential_reading.html
+  title="Blue Light Maps: a geotech startup story"
+  url="https://geovation.uk/insights/blue-light-maps-a-geotech-startup-story/"
+  source="Geovation blog"
+  description="Discover how a startup uses routing and location data to help emergency responders navigate road restrictions."
+%}
 
 ## Technologies we know and love
 

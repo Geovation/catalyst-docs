@@ -301,6 +301,73 @@ a.skip-to-main:active {
 // -----------------------------------------------------------------------------
 // Cards: Blocky, Distinct Geovation Palette Accents, No Thin "AI" Borders
 // -----------------------------------------------------------------------------
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1.25rem;
+  margin: 1.75rem 0 2.25rem;
+}
+
+.partner-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $geovation-border;
+  background: #fff;
+  text-decoration: none !important;
+  color: $geovation-slate-dark !important;
+
+  &:hover,
+  &:focus-visible {
+    background: $geovation-surface-hover;
+    text-decoration: none !important;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $geovation-blue;
+    outline-offset: 3px;
+  }
+}
+
+.partner-card-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 110px;
+  padding: 1rem;
+  background: #25255d;
+
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 78px;
+    object-fit: contain;
+  }
+}
+
+.partner-card--os .partner-card-logo { background: #006699; }
+.partner-card--hmlr .partner-card-logo { background: #1b4d35; }
+.partner-card--defra .partner-card-logo { background: #005a30; }
+.partner-card--nerc .partner-card-logo { background: #29295e; }
+.partner-card--sac .partner-card-logo { background: #fff; border-bottom: 4px solid #e52b26; }
+
+.partner-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+}
+
+.partner-card-title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.partner-card-description {
+  color: $geovation-slate-muted;
+  font-size: 0.875rem;
+}
+
 .portal-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -976,6 +1043,24 @@ kbd {
   border: 1px solid $geovation-border;
   border-radius: 0;
   box-shadow: none;
+}
+
+// Illustrations and their source captions
+.editorial-figure {
+  max-width: 680px;
+  margin: 1.75rem auto;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    color: $geovation-slate-muted;
+    font-size: 0.875rem;
+  }
 }
 
 // Mermaid diagrams: Custom Geovation Brand Styling

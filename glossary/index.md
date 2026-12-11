@@ -11,6 +11,13 @@ published: true
 
 Plain-English definitions for geospatial acronyms, property identifiers, and coordinate systems.
 
+{% include essential_reading.html
+  title="What is geospatial?"
+  url="https://geovation.uk/insights/what-is-geospatial/"
+  source="Geovation blog"
+  description="Bryn Medd-Sygrove introduces geospatial data, where it comes from, and how it can be used."
+%}
+
 ## Property & identifiers
 
 - **UPRN (Unique Property Reference Number)**: The definitive identifier for every addressable property in Great Britain. Use this as a spine to join addresses, title polygons, energy certificates, and planning records.

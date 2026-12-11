@@ -84,6 +84,8 @@ The local child-navigation include preserves the theme's page discovery and orde
 
 Home page cards use the same `nav_order` and parent relationships as the sidebar. Add `portal_summary` to a top-level page or its child to include it; a child's parent must also have a card. For synced Catalist pages, set this in the path-scoped defaults instead of editing the synced Markdown.
 
+Partner cards use `_data/partners.yml` and `_includes/partner_cards.html`. The logos are served by Geovation; update the data and corresponding brand styles together when partners change.
+
 ### Video embeds
 
 ```liquid
@@ -133,7 +135,7 @@ Display copyable code snippets with a header, language indicator, and plain-Engl
 
 Snippets are rendered through Jekyll's Markdown/Rouge pipeline, so `lang` controls syntax highlighting (for example `python`, `javascript`, `bash`, `sql`, or `html`). HTML inside code is escaped by the renderer. The title, language, description, and code share one light panel; the code sits in a lighter inset with padding on every side. Descriptions are not part of the copied code.
 
-On pages with examples or starter tools, include `{% raw %}{% include example_notice.html %}{% endraw %}` once near the top. Do not recommend GitHub Pages as permanent production hosting; assess suitable hosting, availability, capacity, and costs instead.
+The tools and guides landing page explains that examples and starter tools need further work before production use. Do not recommend GitHub Pages as permanent production hosting; assess suitable hosting, availability, capacity, and costs instead.
 
 For multiline snippets, use Liquid's `{% raw %}{% capture %}{% endraw %}` block:
 

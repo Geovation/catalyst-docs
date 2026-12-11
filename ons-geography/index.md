@@ -11,8 +11,6 @@ published: true
 
 The [ONS Open Geography Portal](https://geoportal.statistics.gov.uk/) is a great source of free UK boundary files, statistical hierarchies, and postcode lookup tables under the Open Government Licence (OGL).
 
-{% include example_notice.html %}
-
 ## Why ONS geographies are so useful
 
 Once you map a postcode or coordinate to an ONS code, you instantly unlock:

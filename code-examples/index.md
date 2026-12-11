@@ -11,8 +11,6 @@ published: true
 
 Practical Python labs from the Geovation Tech Team. Each link opens the individual example on GitHub, where you can read or download the full script. We keep the code in [Geovation/code_examples_labs](https://github.com/Geovation/code_examples_labs) rather than duplicating it here.
 
-{% include example_notice.html %}
-
 ## Before you start
 
 - Use Python and install the dependencies imported by your chosen script. Most examples use `requests`; the street-search example also uses `shapely`.

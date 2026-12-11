@@ -11,8 +11,6 @@ published: true
 
 Geovation works with the **Department for Environment, Food and Rural Affairs (Defra)**, the **Natural Environment Research Council (NERC)**, and the **Satellite Applications Catapult (SAC)** to support founders in our spatial prioritisation and land use accelerator track.
 
-{% include example_notice.html %}
-
 ## Core portals
 
 ### Earth Observation Data Hub (EODH)
@@ -29,6 +27,27 @@ Use the [Defra Data Services Platform](https://environment.data.gov.uk/) when sc
 
 - Data from the British Geological Survey (BGS), UK Centre for Ecology & Hydrology (UKCEH), and National Centre for Atmospheric Science (NCAS).
 - Includes radon, superficial geology, Land Cover Plus, and climate projections.
+
+## Examples in practice
+
+<figure class="editorial-figure">
+  <img src="https://geovation.uk/wp-content/smush-webp/2023/10/Picture1-edit.png.webp" alt="Calendar heatmap of average daily temperatures, highlighting current and proposed summer holiday periods." loading="lazy">
+  <figcaption>Comparing possible summer holiday dates using Met Office HadUK-Grid and OS AddressBase data. <a href="https://geovation.uk/insights/when-should-the-summer-holidays-be/">Read the Tech Team's analysis</a>.</figcaption>
+</figure>
+
+{% include essential_reading.html
+  title="When should the summer holidays be?"
+  url="https://geovation.uk/insights/when-should-the-summer-holidays-be/"
+  source="Geovation Tech Team blog"
+  description="Explore how school locations and historical weather grids can be combined to compare possible holiday dates."
+%}
+
+{% include essential_reading.html
+  title="Tech Team x PropEco"
+  url="https://geovation.uk/insights/tech-team-x-propeco/"
+  source="Geovation Tech Team blog"
+  description="See how the team worked with PropEco to connect property and climate data."
+%}
 
 ## Quick startup one-liners for environmental APIs
 

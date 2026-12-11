@@ -1,0 +1,29 @@
+- name: Ordnance Survey
+  description: Great Britain's national mapping agency.
+  url: https://www.ordnancesurvey.co.uk/
+  logo: https://geovation.uk/wp-content/smush-webp/2022/12/OS_Logo-1.png.webp
+  brand: os
+
+- name: HM Land Registry
+  description: Land and property ownership across England and Wales.
+  url: https://www.gov.uk/government/organisations/land-registry
+  logo: https://geovation.uk/wp-content/smush-webp/2023/12/Artboard-1@3x.png.webp
+  brand: hmlr
+
+- name: Department for Environment, Food and Rural Affairs (Defra)
+  description: Environmental, flood, and rural data.
+  url: https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs
+  logo: https://geovation.uk/wp-content/smush-webp/2026/10/DEFRA_Lesser_Arms_Stacked_White.png.webp
+  brand: defra
+
+- name: Natural Environment Research Council
+  description: Environmental and Earth observation science.
+  url: https://www.ukri.org/councils/nerc/
+  logo: https://geovation.uk/wp-content/smush-webp/2026/11/UKRI_NERCW_RGB.png.webp
+  brand: nerc
+
+- name: Satellite Applications Catapult
+  description: Satellite applications and commercial space data.
+  url: https://sa.catapult.org.uk/
+  logo: https://geovation.uk/wp-content/smush-webp/2026/08/SAC-logo-1.png.webp
+  brand: sac

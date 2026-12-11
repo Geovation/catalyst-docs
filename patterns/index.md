@@ -12,8 +12,6 @@ published: true
 
 These patterns describe approaches to common problems when working with geospatial data and spatial operations. Each pattern solves a specific architectural challenge and can be adapted across different domains and datasets.
 
-{% include example_notice.html %}
-
 ## 1. Address-driven enrichment
 
 **Problem**: User input is free-form text (addresses, postcodes, place names) in multiple formats and varying quality. You need to resolve it to an authoritative location, then join contextual data from multiple sources without repeating string matching.
@@ -170,6 +168,18 @@ flowchart LR
 - **Transparent methodology**: Travel time is a clear, understandable metric; easier to explain than algorithmic distance weighting.
 - **Spatial counting**: Once the isochrone is generated, counting or ranking intersecting features is straightforward and reproducible.
 - **Example**: Retail catchment analysis (walking time to stores), access to public services (transit time to hospitals), neighborhood amenity scoring (accessible parks and schools).
+
+<figure class="editorial-figure">
+  <img src="https://geovation.uk/wp-content/smush-webp/2023/08/image-7.png.webp" alt="Map comparing road and rail routes between Rannoch and Bridge of Orchy stations in Scotland." loading="lazy">
+  <figcaption>Comparing road and rail routes between Rannoch and Bridge of Orchy. The analysis used Ordnance Survey road and station data and a railway dataset derived from OS Open data. <a href="https://geovation.uk/insights/trains-pains-and-automobiles/">See the Tech Team's routing analysis</a>.</figcaption>
+</figure>
+
+{% include essential_reading.html
+  title="Trains, pains and automobiles"
+  url="https://geovation.uk/insights/trains-pains-and-automobiles/"
+  source="Geovation Tech Team blog"
+  description="See how the team used PostGIS and pgRouting to compare road and rail routes between stations."
+%}
 
 ## 6. Database-driven legacy service migration
 

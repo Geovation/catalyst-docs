@@ -13,8 +13,6 @@ published: true
 
 It is built by the Geovation Tech Team for startups and developers who need instant place search or place-name autocompletion without paying commercial geocoding fees or maintaining backend search servers.
 
-{% include example_notice.html %}
-
 {% include repo_card.html
   repo="Geovation/gb-name-index"
   title="gb-name-index"

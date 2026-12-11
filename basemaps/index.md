@@ -11,7 +11,10 @@ published: true
 
 Your basemap gives a context to everything you plot on top of it. Picking between vector and raster tiles early on will save you refactoring headaches down the road.
 
-{% include example_notice.html %}
+<figure class="editorial-figure">
+  <img src="https://geovation.uk/wp-content/smush-webp/2023/05/Richard-1024x1024.png.webp" alt="Three-dimensional map of buildings and property boundaries, with one property highlighted in gold." loading="lazy">
+  <figcaption>A Geovation Tech Team map made with QGIS and Ordnance Survey data. <a href="https://geovation.uk/insights/mays-map-of-the-month/">See May's maps of the month</a>.</figcaption>
+</figure>
 
 ## Vector tiles vs raster tiles
 
