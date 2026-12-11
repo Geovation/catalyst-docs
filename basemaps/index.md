@@ -13,25 +13,39 @@ Your basemap gives a context to everything you plot on top of it. Picking betwee
 
 ## Vector tiles vs raster tiles
 
-| Feature             | Vector tiles (recommended)                    | Raster tiles                       |
-| :------------------ | :-------------------------------------------- | :--------------------------------- |
-| **How it works**    | Images rendered client-side on the fly        | Pre-rendered image tiles (PNG/JPG) |
-| **Styling**         | Customisable on the client (mute/hide layers) | Fixed styling baked into images    |
-| **Resolution**      | Sharp on all displays (Retina/4K)             | Can blur between zoom levels       |
-| **Rotation/3D**     | Smooth 360° rotation, upright labels          | Flat bitmap rotation               |
-| **Best suited for** | Interactive apps, dashboards, custom branding | Simple prototypes, legacy outputs  |
+| Feature             | Vector tiles (recommended)                    | Raster tiles                      |
+| :------------------ | :-------------------------------------------- | :-------------------------------- |
+| **How it works**    | Images rendered client-side on the fly        | Pre-rendered image tiles          |
+| **Styling**         | Customisable on the client                    | Fixed styling baked into images   |
+| **Resolution**      | Sharp on all displays (Retina/4K)             | Can blur between zoom levels      |
+| **Rotation/3D**     | Smooth 360° rotation, upright labels          | Flat bitmap rotation              |
+| **Best suited for** | Interactive apps, dashboards, custom branding | Simple prototypes, legacy outputs |
 
 {: .note }
 
 > **Our advice:** Default to **vector tiles**. They let you customise your background so your own data takes centre stage.
 
-## Your main options
+## Your technology options
 
 ### OS Maps API (Ordnance Survey)
 
 - Official Great Britain basemaps via [OS Data Hub](https://osdatahub.os.uk/) in vector tiles and Web Map Tile Service (WMTS) or ZXY raster tiles.
 - Pre-built styles: Outdoor, Road, Light, and Night. The _Light_ style is ideal for letting custom data stand out.
 - Available in Web Mercator (`EPSG:3857`) and British National Grid (`EPSG:27700`) coordinate systems.
+
+{% include essential_reading.html
+  title="GeoDataViz basemaps"
+  url="https://docs.os.uk/more-than-maps/geographic-data-visualisation/geodataviz-assets/geodataviz-basemaps"
+  source="OS More than Maps"
+  description="Choose a basemap style that gives your data the right visual prominence, with OS colour palettes and styling resources."
+%}
+
+{% include essential_reading.html
+  title="Creating a bespoke style for the OS NGD API - Tiles"
+  url="https://docs.os.uk/more-than-maps/using-os-mapping-apis/creating-a-bespoke-style-for-the-os-ngd-api-tiles"
+  source="OS More than Maps"
+  description="A practical Maputnik walkthrough for customising OS NGD API - Tiles styles in Web Mercator."
+%}
 
 ### MapLibre and open data
 
@@ -45,6 +59,7 @@ For source layers to overlay or turn into your own tiles, [Overture Maps](https:
 
 - Commercial mapping with the Mapbox Studio editor.
 - Generous free tier for prototypes, but pricing scales on monthly active users (MAUs).
+- Reliable and easy to use
 
 ### Leaflet
 
@@ -52,7 +67,7 @@ For source layers to overlay or turn into your own tiles, [Overture Maps](https:
 
 ## Self-hosting OS Open Zoomstack
 
-If you'd rather host your own vector basemap—avoiding third-party API limits, external dependencies, or tile fees—you can self-host Ordnance Survey's open basemap using our [catalyst-open-zoomstack](https://github.com/Geovation/catalyst-open-zoomstack) tool:
+If you'd rather host your own vector basemap—avoiding third-party API limits, external dependencies, or tile fees, you can self-host Ordnance Survey's open basemap with guidance at our [catalyst-open-zoomstack](https://github.com/Geovation/catalyst-open-zoomstack) tool:
 
 {% include repo_card.html
   repo="Geovation/catalyst-open-zoomstack"
@@ -66,7 +81,7 @@ If you'd rather host your own vector basemap—avoiding third-party API limits, 
 
 1. **Download Open Zoomstack**: Get the nationwide `.mbtiles` package free under the Open Government Licence (OGL) from the [OS Data Hub Downloads API](https://osdatahub.os.uk/downloads/open/OpenZoomstack).
 2. **Convert tiles**: Clone [catalyst-open-zoomstack](https://github.com/Geovation/catalyst-open-zoomstack) and run the conversion script to generate either static XYZ vector tile folders or a single `.pmtiles` archive.
-3. **Deploy to object storage**: Upload the tile files to Amazon S3, Azure Blob Storage, Cloudflare R2, or GitHub Pages with CORS headers enabled.
+3. **Deploy to object storage**: Upload the tile files to Amazon S3, Azure Blob Storage, Cloudflare R2 with CORS headers enabled.
 4. **Render with MapLibre**: Point your MapLibre GL style directly at your storage endpoint or use the client-side PMTiles plugin. You get a nationwide vector basemap for pennies per month with zero backend server maintenance.
 
 ## Generating custom vector tiles
@@ -75,33 +90,47 @@ To build your own vector tiles from custom GeoJSON or spatial layers, you could 
 
 {% include code_snippet.html
   title="Generate PMTiles archive"
-  description="Convert GeoJSON features into a single-file serverless vector tile archive with automatic zoom-dropping."
+  description="Convert GeoJSON into a PMTiles archive up to zoom 14. Dense tiles may omit features; adjust the zoom and options for your data."
   lang="bash"
-  code="tippecanoe -o parcels.pmtiles -zg --drop-densest-as-needed input.geojson"
+  code="tippecanoe -o parcels.pmtiles -z14 --drop-densest-as-needed input.geojson"
 %}
 
 ## Quick startup code example: minimal MapLibre map
+
+Install `maplibre-gl` in a JavaScript project with a bundler, and add an element with `id="map"` and an explicit height to your page. This example uses MapLibre's public demo style; see the [OS MapLibre guide](https://docs.os.uk/os-apis/accessing-os-apis/os-ngd-api-tiles/getting-started/libraries/maplibre-gl-js) for OS NGD tiles.
 
 {% capture maplibre_js %}
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
-const map = new maplibregl.Map({
-container: "map",
-style: "https://api.os.uk/maps/vector/v1/vts/resources/styles?key=YOUR_OS_API_KEY",
-center: [-0.0984, 51.5246],
-zoom: 14,
+new maplibregl.Map({
+  container: "map",
+  style: "https://demotiles.maplibre.org/style.json",
+  center: [-0.0984, 51.5246],
+  zoom: 14,
 });
 {% endcapture %}
 {% include code_snippet.html
   title="Minimal MapLibre GL map"
-  description="Initialize an interactive vector map using the OS Maps Vector Tile API."
+  description="Initialize an interactive map using MapLibre's demo style."
   lang="javascript"
   code=maplibre_js
 %}
 
 ## Projections & styling resources
 
-- Projections guide: [OS More than Maps: Coordinate reference systems](https://docs.os.uk/more-than-maps)
-- Design advice: [OS Blog: Designing effective basemaps](https://www.ordnancesurvey.co.uk/blog/effective-basemaps)
+{% include essential_reading.html
+  title="A guide to coordinate systems in Great Britain"
+  url="https://docs.os.uk/more-than-maps/a-guide-to-coordinate-systems-in-great-britain"
+  source="OS More than Maps"
+  description="Understand British National Grid, GNSS coordinates, and transformations when combining or displaying location data."
+%}
+
+{% include essential_reading.html
+  title="Effective basemaps"
+  url="https://www.ordnancesurvey.co.uk/blog/effective-basemaps"
+  source="Ordnance Survey blog"
+  description="Practical advice on choosing and styling basemaps so your own data remains clear and legible."
+%}
+
 - Catalist listing of basemaps data: [Catalist: Basemaps & Terrain]({{ site.baseurl }}/catalist/Basemaps%20&%20Terrain.html)

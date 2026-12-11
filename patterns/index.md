@@ -38,6 +38,13 @@ flowchart LR
 - **Efficient joins**: After resolution, all subsequent lookups are integer/ID-based, not string-based.
 - **Example**: Residential address → property boundaries + flood risk + local regulations; business location → zoning + accessibility + utility coverage; street segment → maintenance schedules + asset inventory.
 
+{% include essential_reading.html
+  title="Introduction to address matching"
+  url="https://docs.os.uk/more-than-maps/using-addressing/an-introduction-to-address-matching"
+  source="OS More than Maps"
+  description="Learn why address matching matters and how reference data and UPRNs help link inconsistent address records."
+%}
+
 ## 2. Multi-criteria asset scoring
 
 **Problem**: You need to evaluate a large set of assets (properties, land parcels, locations) against multiple weighted criteria to rank or filter them.

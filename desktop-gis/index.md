@@ -9,13 +9,15 @@ published: true
 
 # Desktop GIS and data tools
 
-Before writing a line of backend code, desktop GIS tools like [QGIS](https://qgis.org/) and command-line utilities like GDAL/OGR are often the fastest way to sanity-check spatial data.
+Before writing a line of code, desktop GIS tools like [QGIS](https://qgis.org/) and command-line utilities like GDAL/OGR are often the fastest way to sanity-check spatial data.
 
 ## QGIS quickstart
 
 [QGIS](https://qgis.org/) is the open-source industry standard desktop GIS.
 
-Need a sample layer to explore? [Geofabrik's UK OpenStreetMap downloads](https://download.geofabrik.de/europe/united-kingdom.html) link to national PBF data and smaller regional extracts, with GIS-ready formats where available. Check ODbL licensing and attribution requirements.
+For data to immediately explore [OS Open Data](https://osdatahub.os.uk/data/downloads/open) downloads offer a quick way to get started with data.
+
+Also, [Geofabrik's UK OpenStreetMap downloads](https://download.geofabrik.de/europe/united-kingdom.html) link to national PBF data and smaller regional extracts, with GIS-ready formats where available. Check ODbL licensing and attribution requirements.
 
 - **Sanity check data:** Drag and drop GeoJSON, Shapefiles, or GeoPackages to verify real-world alignment.
 - **Inspect schemas:** Review column names, data types, and null counts before designing database tables.
@@ -48,9 +50,9 @@ For a small selection of features rather than a whole extract, use [Overpass Tur
 
 {% include code_snippet.html
   title="Stream spatial file into PostGIS"
-  description="Load a GeoJSON or GeoPackage directly into a remote PostgreSQL/PostGIS database table."
+  description="Load a GeoJSON file into a new PostGIS table. Set PGPASSWORD in your environment if your database needs a password."
   lang="bash"
-  code="ogr2ogr -f 'PostgreSQL' PG:'host=db.example.com dbname=mydb user=myuser password=mypass' input.geojson -nln my_table -lco GEOMETRY_NAME=geom -lco FID=id -overwrite"
+  code="ogr2ogr -f PostgreSQL 'PG:host=db.example.com dbname=mydb user=myuser' input.geojson -nln my_table"
 %}
 
 ## Need help with data prep?

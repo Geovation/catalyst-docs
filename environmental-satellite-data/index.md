@@ -30,25 +30,27 @@ Use the [Defra Data Services Platform](https://environment.data.gov.uk/) when sc
 
 ## Quick startup one-liners for environmental APIs
 
+These examples need `curl` and `jq`. The flood-warning query prints nothing when no warnings match.
+
 {% include code_snippet.html
   title="1. Fetch live flood warnings near coordinates"
   description="Query active Environment Agency flood warnings within 15km of a WGS84 coordinate."
   lang="bash"
-  code="curl -s 'https://environment.data.gov.uk/flood-monitoring/id/floods?lat=51.524&long=-0.098&dist=15' | jq '.items[] | {description: .description, severity: .severityLevel}'"
+  code="curl -fsSL 'https://environment.data.gov.uk/flood-monitoring/id/floods?lat=51.524&long=-0.098&dist=15' | jq '.items[] | {description: .description, severity: .severityLevel}'"
 %}
 
 {% include code_snippet.html
   title="2. Query river monitoring stations"
-  description="Retrieve real-time river level monitoring stations and catchment names."
+  description="List up to three monitoring stations and their catchments."
   lang="bash"
-  code="curl -s 'https://environment.data.gov.uk/flood-monitoring/id/stations?riverName=Thames' | jq '.items[0:3][] | {label: .label, catchment: .catchmentName}'"
+  code="curl -fsSL 'https://environment.data.gov.uk/flood-monitoring/id/stations?_limit=3' | jq '.items[] | {label: .label, catchment: .catchmentName}'"
 %}
 
 {% include code_snippet.html
   title="3. Search the National Data Library"
   description="Search data.gov.uk programmatically for Defra geospatial datasets and download URLs."
   lang="bash"
-  code="curl -s 'https://data.gov.uk/api/3/action/package_search?q=defra+spatial&rows=3' | jq '.result.results[] | {title: .title, url: .resources[0].url}'"
+  code="curl -fsSL 'https://data.gov.uk/api/3/action/package_search?q=defra+spatial&rows=3' | jq '.result.results[] | {title: .title, url: .resources[0].url}'"
 %}
 
 ## Land use & satellite technical advice

@@ -1,0 +1,86 @@
+- title: "OS Places: address search"
+  examples:
+    - title: Text search
+      path: OS%20Places/text_search.py
+      what: Searches addresses from free text.
+      why: Useful when a user types an address into a search box.
+    - title: Postcode search
+      path: OS%20Places/postcode_search.py
+      what: Finds addresses for a postcode.
+      why: Useful when a user knows the postcode but not the full address.
+    - title: UPRN search
+      path: OS%20Places/uprn_search.py
+      what: Looks up an address by its UPRN.
+      why: Retrieve a property record using a persistent identifier.
+    - title: Bounding-box search
+      path: OS%20Places/bounding_box_search.py
+      what: Finds addresses inside a rectangular area.
+      why: Explore properties within a map view.
+    - title: Radius search
+      path: OS%20Places/radius_search.py
+      what: Finds addresses within a distance of a point.
+      why: Find properties near a location.
+    - title: Polygon search
+      path: OS%20Places/polygon_search.py
+      what: Finds addresses inside a polygon.
+      why: Search within a custom site or boundary.
+    - title: Neighbouring addresses
+      path: OS%20Places/neighboring_addresses.py
+      what: Resolves an address and searches nearby.
+      why: Explore properties around a known address.
+    - title: Bulk address matching
+      path: OS%20Places/bulk_address_match.py
+      what: Matches addresses from a CSV and writes enriched results.
+      why: Add address identifiers to a batch of records.
+    - title: Compare search methods
+      path: OS%20Places/search_examples.py
+      what: Demonstrates text, postcode, UPRN, bounding-box, radius, and polygon searches.
+      why: Compare approaches before choosing a lookup method.
+- title: OS NGD Features
+  examples:
+    - title: Pagination
+      path: OS%20NGD%20Features/pagination.py
+      what: Follows pages of results for a bounding-box query.
+      why: Retrieve more features than fit in one API response.
+    - title: Multiple OS IDs
+      path: OS%20NGD%20Features/multiple_OSID_search.py
+      what: Retrieves features by their OS identifiers.
+      why: Look up a known set of geographic features.
+    - title: Buildings from a site name
+      path: OS%20NGD%20Features/building_from_site_name.py
+      what: Finds a named site and its associated buildings.
+      why: Explore building data when you have a site name.
+- title: Joining APIs together
+  examples:
+    - title: Address to site
+      path: Joining%20our%20APIs%20together/Address_to_site.py
+      what: Resolves an address with OS Places, then finds its NGD site.
+      why: Connect address search to site-level geography.
+    - title: UPRN to buildings
+      path: Joining%20our%20APIs%20together/UPRN_to_buildings.py
+      what: Turns a UPRN into coordinates and queries the building at that point.
+      why: Connect a property identifier to building geometry.
+    - title: Buildings to addresses
+      path: Joining%20our%20APIs%20together/buildings_to_addresses.py
+      what: Uses UPRNs associated with a building to retrieve address records.
+      why: Discover addresses associated with a building.
+    - title: Buildings to sites
+      path: Joining%20our%20APIs%20together/buildings_to_sites.py
+      what: Follows building-to-site relationships in NGD.
+      why: Understand the wider site around a building.
+    - title: Names to places
+      path: Joining%20our%20APIs%20together/names_to_places.py
+      what: Finds named features and searches for nearby addresses.
+      why: Start an address search from a named location.
+    - title: Site name to building
+      path: Joining%20our%20APIs%20together/site_name_to_building.py
+      what: Joins named-site search to building-feature retrieval.
+      why: Find building features using a site name.
+    - title: Site to road
+      path: Joining%20our%20APIs%20together/site_to_road.py
+      what: Follows linked identifiers from sites to road features.
+      why: Explore road connections associated with a site.
+    - title: Street search
+      path: Joining%20our%20APIs%20together/street_search.py
+      what: Combines address search, road geometry, buffering, and filtering.
+      why: Find properties along a street.

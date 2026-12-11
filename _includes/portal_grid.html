@@ -1,4 +1,4 @@
-{%- assign portal_cards = site.html_pages | where_exp: "item", "item.portal_summary and item.nav_exclude != true" -%}
+{%- assign portal_cards = site.html_pages | where_exp: "item", "item.portal_summary != nil" | where_exp: "item", "item.nav_exclude != true" -%}
 {%- assign portal_sections = portal_cards | where_exp: "item", "item.parent == nil" | sort: "nav_order" -%}
 <div class="portal-grid">
   {% for portal_section in portal_sections %}

@@ -23,18 +23,25 @@ There are three main ways to pull NGD data into your project:
 
 ## Quick API query patterns
 
+Set `OS_API_KEY` in your shell to a key with access to OS NGD API - Features. The examples use `curl` and `jq`.
+
+{% capture ngd_bbox_curl %}
+curl -fsSG 'https://api.os.uk/features/ngd/ofa/v1/collections/bld-fts-buildingpart-2/items' \
+  --data-urlencode 'bbox=-0.100,51.520,-0.095,51.525' --data-urlencode 'limit=10' \
+  --data-urlencode "key=$OS_API_KEY" | jq '.features[0].properties'
+{% endcapture %}
 {% include code_snippet.html
   title="1. Bounding box query (GeoJSON)"
   description="Query building features within a WGS84 bounding box [minX, minY, maxX, maxY]."
   lang="bash"
-  code="curl -s 'https://api.os.uk/features/ngd/ofa/v1/collections/bld-fts-buildingpart-1/items?bbox=-0.100,51.520,-0.095,51.525&limit=10&key=$OS_API_KEY' | jq '.features[0].properties'"
+  code=ngd_bbox_curl
 %}
 
 {% include code_snippet.html
   title="2. Discover available collections"
-  description="List all available NGD feature collections accessible with your API key."
+  description="List NGD feature collection identifiers; this endpoint does not need an API key."
   lang="bash"
-  code="curl -s 'https://api.os.uk/features/ngd/ofa/v1/collections?key=$OS_API_KEY' | jq '.collections[] | {id: .id, title: .title}'"
+  code="curl -fsS 'https://api.os.uk/features/ngd/ofa/v1/collections' | jq '.collections[] | {id: .id, title: .title}'"
 %}
 
 ## NGD wrappers
@@ -77,20 +84,24 @@ To save you writing all that plumbing, Murray on our Tech Team built the open-so
 
 ### Example: querying with the Catalyst Python wrapper
 
+Install the package using the [wrapper's installation instructions](https://github.com/Geovation/catalyst-ngd-wrappers-python#installation), and set `OS_API_KEY` in your shell.
+
 {% include code_snippet.html
   title="Query polygon intersection with Python wrapper"
   description="Fetch building parts inside a WKT polygon boundary with automatic pagination."
   lang="python"
-  code="from catalyst_ngd_wrappers import items
+  code="import os
+from catalyst_ngd_wrappers import items
 
 results = items(
-    collection='bld-fts-buildingpart-1',
-    key='YOUR_OS_API_KEY',
-    geom='POLYGON((-0.10 51.52, -0.09 51.52, -0.09 51.53, -0.10 51.53, -0.10 51.52))',
-    limit=50
+    collection='bld-fts-buildingpart-2',
+    params={'key': os.environ['OS_API_KEY'], 'limit': 50},
+    authenticate=False,
+    log_request_details=False,
+    wkt='POLYGON((-0.10 51.52, -0.09 51.52, -0.09 51.53, -0.10 51.53, -0.10 51.52))'
 )
 
-print(f'Retrieved {len(results[\"features\"])} building features')"
+print(results)"
 %}
 
 ## Official documentation

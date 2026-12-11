@@ -46,34 +46,30 @@ The INSPIRE Index Polygons dataset gives you indicative boundary outlines for re
 - **Documentation**: [GOV.UK INSPIRE Index Polygons guidance and technical specification](https://www.gov.uk/guidance/inspire-index-polygons-spatial-data).
 - **Web Map Service (WMS)**: Connect directly in QGIS or web maps using the [HMLR INSPIRE View Service](https://www.gov.uk/guidance/inspire-index-polygons-spatial-data#accessing-the-inspire-view-service-wms) (GetCapabilities endpoint: `https://inspire.landregistry.gov.uk/inspire/ows?service=WMS&request=getcapabilities`).
 
-## Quick startup one-liners for HMLR data
+## Quick startup examples for HMLR data
+
+Download the latest monthly file first. It contains additions, changes, and deletions, not a complete snapshot of all sales. Check HM Land Registry's [conditions for using the data](https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads#using-or-publishing-our-price-paid-data) before using or publishing it.
 
 {% include code_snippet.html
-  title="1. Stream and filter monthly Price Paid Data (CSV)"
-  description="Filter recent property transactions for a specific postcode district (e.g. EC1)."
+  title="1. Download monthly Price Paid Data"
+  description="Save the latest monthly CSV to a local file."
   lang="bash"
-  code="curl -s 'http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/pp-monthly-update-new-tables.csv' | grep ',EC1' | head -n 10"
+  code="curl -fL 'https://price-paid-data.publicdata.landregistry.gov.uk/pp-monthly-update-new-version.csv' -o pp-monthly.csv"
 %}
 
-{% include code_snippet.html
-  title="2. Extract sales records into JSON"
-  description="Parse price, sale date, postcode, and property type into a structured JSON stream using awk and jq."
-  lang="bash"
-  code="curl -s 'http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/pp-monthly-update-new-tables.csv' | awk -F',' '{print \"{\\\"price\\\":\"$2\",\\\"date\\\":\"$3\",\\\"postcode\\\":\"$4\",\\\"type\\\":\"$5\"}\"}' | jq . | head -n 10"
-%}
+{% capture price_paid_python %}
+import csv
 
-{% capture sqlite_import %}
-sqlite3 property.db <<EOF
-.mode csv
-.import pp-monthly-update-new-tables.csv price_paid
-SELECT COUNT(*), AVG(CAST(c1 AS INT)) FROM price_paid;
-EOF
+with open("pp-monthly.csv", newline="", encoding="utf-8") as file:
+    for row in csv.reader(file):
+        if row[3].split(" ")[0] == "CM15":
+            print(row[1], row[2], row[3], row[15])
 {% endcapture %}
 {% include code_snippet.html
-  title="3. Load Price Paid CSV into local SQLite"
-  description="Create a local database table and compute average transaction price in one command."
-  lang="bash"
-  code=sqlite_import
+  title="2. Find updates for a postcode district"
+  description="Use Python to print price, date, postcode, and change type for CM15. The source CSV has no header row."
+  lang="python"
+  code=price_paid_python
 %}
 
 ## Combining HMLR and OS data

@@ -49,6 +49,7 @@ Variables are defined in `_sass/custom/setup.scss` and mapped in `_sass/color_sc
 - **Short & practical:** Keep pages concise and starter-oriented. Avoid long essays.
 - **Vendor-agnostic:** We don't sell software or push products; we can describe the things we like but choose the tool to fit the problem.
 - **Evergreen:** Link to provider pricing/plans rather than hardcoding transient figures.
+- **Further reading:** Present recommended external blog posts and similar articles with the `essential_reading.html` include.
 
 ## Markdown conventions
 
@@ -126,7 +127,7 @@ Display copyable code snippets with a header, language indicator, and plain-Engl
   title="Generate PMTiles archive"
   description="Convert GeoJSON features into a single-file serverless vector tile archive."
   lang="bash"
-  code="tippecanoe -o parcels.pmtiles -zg --drop-densest-as-needed input.geojson"
+  code="tippecanoe -o parcels.pmtiles -z14 --drop-densest-as-needed input.geojson"
 %}{% endraw %}
 ```
 
@@ -136,7 +137,8 @@ For multiline snippets, use Liquid's `{% raw %}{% capture %}{% endraw %}` block:
 
 ```liquid
 {% raw %}{% capture my_code %}
-curl -s "https://api.os.uk/search/places/v1/postcode?postcode=EC1V1JN&key=$OS_API_KEY" \
+curl -fsSG 'https://api.os.uk/search/places/v1/postcode' \
+  --data-urlencode 'postcode=EC1V1JN' --data-urlencode "key=$OS_API_KEY" \
   | jq '.results[0].DPA.ADDRESS'
 {% endcapture %}
 {% include code_snippet.html

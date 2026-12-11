@@ -71,12 +71,12 @@ Search the [Geovation GitHub organization](https://github.com/geovation) to expl
 ## Quick startup one-liner: query ONS boundaries via curl
 
 {% capture ons_boundary_curl %}
-curl -s "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2024_Boundaries_UK_BFC/FeatureServer/0/query?where=1%3D1&outFields=LAD24CD,LAD24NM&f=geojson" \
-  | jq '.features[0:3][] | {code: .properties.LAD24CD, name: .properties.LAD24NM}'
+curl -fsSL 'https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2024_Boundaries_UK_BFC/FeatureServer/0/query?where=1%3D1&outFields=LAD24CD,LAD24NM&returnGeometry=false&resultRecordCount=3&f=geojson' \
+  | jq '.features[] | {code: .properties.LAD24CD, name: .properties.LAD24NM}'
 {% endcapture %}
 {% include code_snippet.html
-  title="Download Local Authority District boundaries"
-  description="Stream ONS council boundaries as GeoJSON directly from Open Geography via FeatureServer."
+  title="List Local Authority Districts"
+  description="Retrieve and display the codes and names of three ONS council boundaries."
   lang="bash"
   code=ons_boundary_curl
 %}

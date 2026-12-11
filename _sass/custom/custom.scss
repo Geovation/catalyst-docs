@@ -364,6 +364,23 @@ a.skip-to-main:active {
   }
 }
 
+.example-grid .portal-card {
+  justify-content: flex-start;
+  gap: 0.6rem;
+
+  h3 {
+    margin-bottom: 0;
+  }
+
+  .example-card-action {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: $geovation-blue;
+  }
+}
+
 // Repository cards
 .repo-card {
   margin: 1.5rem 0;

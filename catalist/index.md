@@ -7,7 +7,7 @@ has_children: true
 
 # Catalist
 
-Catalist is our curated directory of geospatial, property, and environmental data sources, organised by theme.
+Catalist is our directory of geospatial, property, and environmental data sources, organised by theme.
 
 For every dataset, we track:
 
