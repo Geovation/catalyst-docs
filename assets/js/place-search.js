@@ -2,26 +2,18 @@ const form = document.getElementById("place-search-form");
 const input = document.getElementById("place-query");
 const status = document.getElementById("place-search-status");
 const results = document.getElementById("place-search-results");
-const button = form.querySelector("button");
+let searchTimer;
+let searchVersion = 0;
 form.hidden = false;
 
-form.addEventListener("submit", async function (event) {
-  event.preventDefault();
-  if (button.disabled) return;
-  const query = input.value.trim();
-  results.replaceChildren();
-  if (query.replace(/[^a-z0-9]/gi, "").length < 3) {
-    status.textContent = "Enter at least 3 letters or numbers to search.";
-    input.focus();
-    return;
-  }
-
-  button.disabled = true;
+async function searchPlaces(query, version) {
   results.setAttribute("aria-busy", "true");
   status.textContent = "Searching the live GB name index...";
   try {
     const { search } = await import("https://geovation.github.io/gb-name-index/client/index.js");
+    if (version !== searchVersion) return;
     const places = await search(query, { previewLimit: 5, signal: AbortSignal.timeout(15000) });
+    if (version !== searchVersion) return;
     places.slice(0, 5).forEach(function (place) {
       const item = document.createElement("li");
       const name = document.createElement("strong");
@@ -46,10 +38,41 @@ form.addEventListener("submit", async function (event) {
       status.textContent = `Showing ${Math.min(places.length, 5)} results for "${query}".${more ? " Refine your search to see more specific matches." : ""}`;
     }
   } catch (error) {
+    if (version !== searchVersion) return;
     console.error("GB name index search failed:", error);
-    status.textContent = "The live index could not be reached. Please try again or open the full search harness below.";
+    status.textContent = "The live index could not be reached. Press Enter to retry or open the full search harness below.";
   } finally {
-    button.disabled = false;
-    results.setAttribute("aria-busy", "false");
+    if (version === searchVersion) results.setAttribute("aria-busy", "false");
   }
+}
+
+function updateSearch(immediate) {
+  clearTimeout(searchTimer);
+  const version = ++searchVersion;
+  const query = input.value.trim();
+  results.replaceChildren();
+  results.setAttribute("aria-busy", "false");
+  if (query.replace(/[^a-z0-9]/gi, "").length < 3) {
+    status.textContent = query ? "Enter at least 3 letters or numbers to search." : "";
+    return;
+  }
+
+  status.textContent = "Searching the live GB name index...";
+  results.setAttribute("aria-busy", "true");
+  if (immediate) {
+    searchPlaces(query, version);
+  } else {
+    searchTimer = setTimeout(function () {
+      searchPlaces(query, version);
+    }, 350);
+  }
+}
+
+input.addEventListener("input", function () {
+  updateSearch(false);
+});
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  updateSearch(true);
 });

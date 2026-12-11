@@ -11,11 +11,13 @@ published: true
 
 Practical Python labs from the Geovation Tech Team. Each link opens the individual example on GitHub, where you can read or download the full script. We keep the code in [Geovation/code_examples_labs](https://github.com/Geovation/code_examples_labs) rather than duplicating it here.
 
+{% include example_notice.html %}
+
 ## Before you start
 
 - Use Python and install the dependencies imported by your chosen script. Most examples use `requests`; the street-search example also uses `shapely`.
 - Create an [OS Data Hub](https://osdatahub.os.uk/) project with access to the APIs the example calls. Replace the API-key placeholder locally and never commit a real key.
-- Check the script's collection versions, coordinates, input values, and data licensing before running it. These are learning examples, not production-ready services.
+- Check the script's collection versions, coordinates, input values, and data licensing before running it.
 - Code examples are MIT licensed. OS data and API terms apply separately.
 
 For bulk address matching, start with the repository's [sample address CSV](https://github.com/Geovation/code_examples_labs/blob/master/Data/sample_addresses.csv).
@@ -27,8 +29,8 @@ See [Using OS NGD APIs]({{ site.baseurl }}/os-ngd-apis/) for API setup and reusa
 
 <div class="portal-grid example-grid">
   {% for example in section.examples %}
-  <a class="portal-card" href="https://github.com/Geovation/code_examples_labs/blob/master/{{ example.path | escape }}">
-    <h3>{{ example.title | escape }}</h3>
+  <a class="portal-card" href="https://github.com/Geovation/code_examples_labs/blob/master/{{ example.path | escape }}" aria-label="View {{ example.title | escape }} Python example">
+    <span class="portal-card-title">{{ example.title | escape }}</span>
     <p><strong>What:</strong> {{ example.what | escape }}</p>
     <p><strong>Why:</strong> {{ example.why | escape }}</p>
     <span class="example-card-action">View Python example &rarr;</span>

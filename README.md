@@ -19,7 +19,7 @@ The developer and data portal created by the [Geovation](https://geovation.uk/) 
   - `basemaps/` — Practical guide to vector vs raster basemaps and hosting OS Open Zoomstack with catalyst-open-zoomstack.
   - `os-ngd-apis/` — OS NGD API query patterns and Murray's Catalyst wrappers.
   - `ons-geography/` — UK statistical boundaries, postcode lookups, and proxy APIs.
-  - `gb-places-index/` — GB name index tool and client-side JavaScript library.
+  - `gb-name-index/` — GB name index tool and client-side JavaScript library.
   - `desktop-gis/` — QGIS quickstart and GDAL/OGR conversion one-liners.
   - `patterns/` — Example workflows for prototypes and proofs of concept with Mermaid diagrams.
   - `glossary/` — Plain-English startup definitions for geospatial acronyms, coordinates, and property terms.
@@ -101,7 +101,7 @@ Display GitHub repositories as styled cards without raw HTML:
   tag="Shell & Python"
   docs_url="https://github.com/Geovation/catalyst-open-zoomstack#readme"
   description="Process nationwide OS Open Zoomstack .mbtiles into static vector tiles or serverless PMTiles."
-  details="Hosting: deploy to S3, Azure Blob Storage, or GitHub Pages."
+  details="Hosting: assess object storage capacity, availability, and costs for your use."
 %}{% endraw %}
 ```
 
@@ -133,6 +133,8 @@ Display copyable code snippets with a header, language indicator, and plain-Engl
 
 Snippets are rendered through Jekyll's Markdown/Rouge pipeline, so `lang` controls syntax highlighting (for example `python`, `javascript`, `bash`, `sql`, or `html`). HTML inside code is escaped by the renderer. The title, language, description, and code share one light panel; the code sits in a lighter inset with padding on every side. Descriptions are not part of the copied code.
 
+On pages with examples or starter tools, include `{% raw %}{% include example_notice.html %}{% endraw %}` once near the top. Do not recommend GitHub Pages as permanent production hosting; assess suitable hosting, availability, capacity, and costs instead.
+
 For multiline snippets, use Liquid's `{% raw %}{% capture %}{% endraw %}` block:
 
 ```liquid
@@ -152,9 +154,10 @@ curl -fsSG 'https://api.os.uk/search/places/v1/postcode' \
 ### Progressive enhancement
 
 - Catalist pages are synced from another repository. `assets/js/catalist.js` recognises metadata labels and groups each dataset heading, description, and metadata into a `.catalist-entry` card. Style these hooks locally rather than editing synced Markdown; the original content and anchors remain usable without JavaScript.
-- The GB name index page includes a small live search. `assets/js/place-search.js` loads the project's published browser client only when a search is submitted, shows up to five results, and reports empty/error states. No API keys or backend are needed. Keep data attribution visible and review it when the source-data edition changes. The full harness link remains available without JavaScript.
+- The GB name index page includes a small live search. `assets/js/place-search.js` loads the project's published browser client when a search is entered, shows up to five results, and reports empty/error states. No API keys or application backend are needed for the demo. Keep data attribution visible and review it when the source-data edition changes. The full harness link remains available without JavaScript.
 - The Code examples page links to each lab on the upstream default branch (`master`). Update the index when scripts are added, renamed, or removed upstream; do not copy the scripts into this site.
 - `assets/js/accessibility.js` makes overflowing code blocks, diagrams, and tables keyboard-focusable and updates them as the layout resizes. It preserves author-supplied tab order.
+- `assets/js/diagram-lightbox.js` adds a fullscreen view after Mermaid diagrams render. The original diagram remains available if JavaScript or the dialog feature is unavailable.
 
 ## Accessibility checks
 

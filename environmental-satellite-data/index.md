@@ -11,6 +11,8 @@ published: true
 
 Geovation works with the **Department for Environment, Food and Rural Affairs (Defra)**, the **Natural Environment Research Council (NERC)**, and the **Satellite Applications Catapult (SAC)** to support founders in our spatial prioritisation and land use accelerator track.
 
+{% include example_notice.html %}
+
 ## Core portals
 
 ### Earth Observation Data Hub (EODH)

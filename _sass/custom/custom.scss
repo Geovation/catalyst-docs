@@ -368,7 +368,7 @@ a.skip-to-main:active {
   justify-content: flex-start;
   gap: 0.6rem;
 
-  h3 {
+  .portal-card-title {
     margin-bottom: 0;
   }
 
@@ -979,6 +979,78 @@ kbd {
 }
 
 // Mermaid diagrams: Custom Geovation Brand Styling
+.diagram-figure {
+  margin: 1.75rem 0 0;
+
+  figcaption {
+    margin-top: 0.5rem;
+    color: $geovation-slate-muted;
+    font-size: 0.875rem;
+  }
+}
+
+.diagram-expand,
+.diagram-lightbox-close {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid $geovation-blue;
+  background: #fff;
+  color: $geovation-blue;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.diagram-lightbox {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fff;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  .diagram-lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    font-weight: 700;
+    border-bottom: 1px solid $geovation-border;
+  }
+
+  .diagram-lightbox-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .diagram-lightbox-content code.language-mermaid,
+  .diagram-lightbox-content .mermaid {
+    width: max(100%, 1100px);
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .diagram-lightbox-content svg {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto;
+  }
+}
+
 .mermaid,
 pre.language-mermaid,
 .main-content code.language-mermaid,
@@ -1056,6 +1128,10 @@ div:has(> svg[id^="mermaid-"]) {
       font-weight: 600 !important;
       color: #4b5563 !important;
       fill: #4b5563 !important;
+    }
+
+    g.edgeLabel:has(span.edgeLabel:empty) {
+      display: none;
     }
 
     // Clusters / Subgraphs
@@ -1269,11 +1345,6 @@ div:has(> svg[id^="mermaid-"]) {
       outline: 2px solid $geovation-blue;
       outline-offset: 2px;
     }
-  }
-
-  button:disabled {
-    opacity: 0.65;
-    cursor: wait;
   }
 
   .place-search-attribution {

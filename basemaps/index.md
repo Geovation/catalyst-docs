@@ -11,6 +11,8 @@ published: true
 
 Your basemap gives a context to everything you plot on top of it. Picking between vector and raster tiles early on will save you refactoring headaches down the road.
 
+{% include example_notice.html %}
+
 ## Vector tiles vs raster tiles
 
 | Feature             | Vector tiles (recommended)                    | Raster tiles                      |
@@ -74,7 +76,7 @@ If you'd rather host your own vector basemap—avoiding third-party API limits, 
   title="catalyst-open-zoomstack"
   tag="Shell & Python"
   description="Process nationwide OS Open Zoomstack Mapbox Tiles (.mbtiles) into static vector tiles or a single serverless PMTiles archive."
-  details="Hosting: deploy the static tile directory to Amazon S3, Azure Blob Storage, or GitHub Pages for pennies per month with zero server maintenance."
+  details="Hosting: consider object storage such as Amazon S3 or Azure Blob Storage; assess capacity, availability, and costs for your use."
 %}
 
 ### How to host Open Zoomstack
@@ -82,7 +84,7 @@ If you'd rather host your own vector basemap—avoiding third-party API limits, 
 1. **Download Open Zoomstack**: Get the nationwide `.mbtiles` package free under the Open Government Licence (OGL) from the [OS Data Hub Downloads API](https://osdatahub.os.uk/downloads/open/OpenZoomstack).
 2. **Convert tiles**: Clone [catalyst-open-zoomstack](https://github.com/Geovation/catalyst-open-zoomstack) and run the conversion script to generate either static XYZ vector tile folders or a single `.pmtiles` archive.
 3. **Deploy to object storage**: Upload the tile files to Amazon S3, Azure Blob Storage, Cloudflare R2 with CORS headers enabled.
-4. **Render with MapLibre**: Point your MapLibre GL style directly at your storage endpoint or use the client-side PMTiles plugin. You get a nationwide vector basemap for pennies per month with zero backend server maintenance.
+4. **Render with MapLibre**: Point your MapLibre GL style directly at your storage endpoint or use the client-side PMTiles plugin. Costs and operational needs depend on your traffic and hosting setup.
 
 ## Generating custom vector tiles
 

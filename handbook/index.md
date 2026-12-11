@@ -1,6 +1,6 @@
 ---
 title: Startup tech handbook
-portal_summary: "Essential guide for founders: partner data access, property identifiers (UPRNs), and technical foundations."
+portal_summary: "Practical guidance for startup founders on data access, technical foundations, architecture, and security."
 nav_order: 3
 has_children: false
 published: true
@@ -8,7 +8,7 @@ published: true
 
 # Startup tech handbook
 
-The technical starting point for founders joining our accelerator cohorts and ecosystem community.
+Practical technical guidance for founders: finding and using data, choosing your foundations, and building and maintaining your product.
 
 {: .note }
 
@@ -34,11 +34,7 @@ The technical starting point for founders joining our accelerator cohorts and ec
 
 ## 1. Working with the tech team
 
-- **Tech clinics**: Free 30-minute 1:1 sessions. Choose **Any developer** for the quickest availability, or pick a specific team member.
-- **Collaborative proofs of concept (POCs)**: We team up with cohort startups on quick experiments to test tricky data combinations and prototype new ideas.
-- **Technology-agnostic**: We don't sell software or push products—we just recommend whatever solves your problem best, whether open source or commercial.
-- **Preparation**: Bring a specific question, a rough sketch of your data flow, or a repo link so we can jump straight in.
-- **Tech stack**: See [technologies we know and love]({{ site.baseurl }}/tech-team/#technologies-we-know-and-love) (PostGIS, DuckDB, QGIS, vector tiles, MapLibre, GeoPandas, GeoDjango, Node.js).
+For tech clinics, collaborative projects, and what to expect when sharing your ideas with us, see [working with the tech team]({{ site.baseurl }}/tech-team/).
 
 ## 2. Core data access
 
@@ -64,12 +60,22 @@ Used for data discovery and testing sample areas under developer licences:
 ## 3. Tech foundations checklist
 
 1. **Basemap**: Default to vector tiles for web apps. See our [basemaps guide]({{ site.baseurl }}/basemaps/).
-2. **Database**: Go with PostgreSQL and PostGIS. Store data in British National Grid (`EPSG:27700`) in metres for UK area and distance calculations, or WGS84 (`EPSG:4326`) and Web Mercator (`EPSG:3857`) for web maps.
+2. **Database**: Consider PostgreSQL and PostGIS if they suit your team's skills and needs. Store data in British National Grid (`EPSG:27700`) in metres for UK area and distance calculations, or WGS84 (`EPSG:4326`) and Web Mercator (`EPSG:3857`) for web maps.
 3. **Cloud credits**: Chat with us about AWS Activate and Microsoft for Startups partner perks.
 
 ## 4. Architecture and stack choices
 
 Common trade-offs we talk through in technical clinics:
+
+### Choose people over the "right" stack
+
+Start with the technologies you know best, or those the people you can work with know and enjoy using. A capable, motivated team working in a familiar stack will often make more progress than a team learning a supposedly perfect one. Check that your choices meet your essential requirements, but don't let the search for the "right" stack hold you back.
+
+### Get the foundations right
+
+Spend time understanding your data model and how data and processes flow through your business. Sketch how information is created, linked, updated, and used, and test those assumptions with real examples. These foundations are more important than settling every implementation detail early.
+
+Once you're comfortable with the model and workflows, choose a simple way to build them and improve it as you learn. Applications, services, and interfaces can be rebuilt; keep your data safe and plan migrations when you change them. Security and reliable backups matter from the start.
 
 {% include essential_reading.html
   title="Tech Series: How to choose a good problem for your startup"
@@ -80,7 +86,7 @@ Common trade-offs we talk through in technical clinics:
 
 ### Monolith vs serverless for early MVPs
 
-Start with the simplest setup that works. A single lightweight API service (such as Python with FastAPI or Node.js with Express) connected to a PostgreSQL/PostGIS database is almost always faster to build, test, and debug than a web of serverless functions. Add serverless tasks only when you genuinely have background jobs or spiky processing workloads.
+Start with the simplest setup that works for your team. A single lightweight API service (such as Python with FastAPI or Node.js with Express) connected to a PostgreSQL/PostGIS database can be easier to build, test, and debug than a web of serverless functions. Add serverless tasks when they suit your needs, such as background jobs or spiky processing workloads.
 
 ### When to call APIs vs download bulk data
 

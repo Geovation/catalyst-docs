@@ -11,6 +11,8 @@ published: true
 
 Ordnance Survey (OS) is Great Britain's national mapping agency, established over 230 years ago. OS maintains the authoritative geographic data for the country, supporting national infrastructure, public services, and commercial innovation.
 
+{% include example_notice.html %}
+
 ## The OS NGD in numbers
 
 The National Geographic Database (OS NGD) is the central spatial data platform for Great Britain:

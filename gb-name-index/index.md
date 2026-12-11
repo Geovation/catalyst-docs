@@ -13,6 +13,8 @@ published: true
 
 It is built by the Geovation Tech Team for startups and developers who need instant place search or place-name autocompletion without paying commercial geocoding fees or maintaining backend search servers.
 
+{% include example_notice.html %}
+
 {% include repo_card.html
   repo="Geovation/gb-name-index"
   title="gb-name-index"
@@ -21,8 +23,8 @@ It is built by the Geovation Tech Team for startups and developers who need inst
   docs_url="https://geovation.github.io/gb-name-index/"
   demo_url="https://geovation.github.io/gb-name-index/harness/"
   tests_url="https://github.com/Geovation/gb-name-index/actions/workflows/test.yml"
-  description="Client-side Great Britain place name index combining OS Open Names and Overture Places. No API keys, no backend servers, zero monthly hosting costs."
-  details="OS and Overture source data have separate attribution and licensing terms."
+  description="Client-side Great Britain place-name search combining OS Open Names and Overture Places."
+  details="The public index is for experimentation; plan suitable hosting and check OS and Overture attribution and licensing terms before production use."
 %}
 
 ## Try a live place search
@@ -31,8 +33,8 @@ It is built by the Geovation Tech Team for startups and developers who need inst
 
 ## Why use GB name index?
 
-- **Zero backend infrastructure**: Searches load a manifest and small JSON shards from a public, static index hosted on GitHub Pages.
-- **No API keys or quotas**: Build prototypes and public apps without third-party rate limits, API keys, or surprise invoices.
+- **Client-side search**: The demo loads a manifest and JSON shards from a public index on GitHub Pages, without an API key or application backend.
+- **A starting point for your own app**: For production, choose appropriate hosting and assess its availability, capacity, costs, and data licensing.
 - **Combined data sources**: Combines the authoritative geographic accuracy of OS Open Names with commercial and points-of-interest coverage from Overture Maps.
 - **Lightweight client**: A small JavaScript library with fast prefix search, local caching, and category filtering.
 
@@ -50,7 +52,7 @@ Install a versioned client package directly from GitHub:
   title="Install via npm"
   description="Install the client library from the Geovation GitHub repository tag."
   lang="bash"
-  code="npm install @geovation/gb-name-index@github:Geovation/gb-name-index#v1.0.0"
+  code="npm install @geovation/gb-name-index@github:Geovation/gb-name-index#v1.0.1"
 %}
 
 ## JavaScript example: prefix place search

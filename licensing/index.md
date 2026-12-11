@@ -13,6 +13,10 @@ One of the most common questions founders ask is how data access evolves from ea
 
 Here is a practical look at the stages, what you can do at each step, and how we help you move between them.
 
+## Data licensing progression
+
+<figure class="diagram-figure" markdown="1">
+
 ```mermaid
 flowchart LR
     accTitle: Data licensing progression
@@ -23,6 +27,9 @@ flowchart LR
     B -.-> E[Private beta & volume estimates]
     C -.-> F[Production APIs & partner terms]
 ```
+
+<figcaption>Data access progresses from prototyping to pilots and production agreements.</figcaption>
+</figure>
 
 ## Stage 1: Exploration and prototyping
 

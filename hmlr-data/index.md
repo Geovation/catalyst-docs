@@ -11,6 +11,8 @@ published: true
 
 HM Land Registry (HMLR) tracks land and property ownership across England and Wales. You can explore their public data portal at [use-land-property-data.service.gov.uk](https://use-land-property-data.service.gov.uk/).
 
+{% include example_notice.html %}
+
 ## Core HMLR datasets
 
 ### National Polygon Service (NPS)

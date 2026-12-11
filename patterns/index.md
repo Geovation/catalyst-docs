@@ -12,11 +12,15 @@ published: true
 
 These patterns describe approaches to common problems when working with geospatial data and spatial operations. Each pattern solves a specific architectural challenge and can be adapted across different domains and datasets.
 
+{% include example_notice.html %}
+
 ## 1. Address-driven enrichment
 
 **Problem**: User input is free-form text (addresses, postcodes, place names) in multiple formats and varying quality. You need to resolve it to an authoritative location, then join contextual data from multiple sources without repeating string matching.
 
 **Solution**: Normalize addresses to a standard reference identifier through a dedicated geocoding or address lookup service. Use that identifier as a clean foreign key to retrieve attributes from multiple downstream sources.
+
+<figure class="diagram-figure" markdown="1">
 
 ```mermaid
 flowchart LR
@@ -30,6 +34,9 @@ flowchart LR
     C --> G[Attributes: Infrastructure]
     D & E & F & G --> H[Unified location record]
 ```
+
+<figcaption>Resolve an address once, then use its identifier to bring related data together.</figcaption>
+</figure>
 
 ### Why this pattern works
 
@@ -51,6 +58,8 @@ flowchart LR
 
 **Solution**: Fetch all relevant attribute data for each asset, apply weighting rules, and generate a composite score. Use spatial queries to gather proximity and contextual attributes.
 
+<figure class="diagram-figure" markdown="1">
+
 ```mermaid
 flowchart LR
     accTitle: Multi-criteria asset scoring
@@ -62,6 +71,9 @@ flowchart LR
     C & D & E --> F[Scoring function]
     F --> G[Ranked asset list]
 ```
+
+<figcaption>Combine asset, proximity, and regulatory attributes to produce a ranked list.</figcaption>
+</figure>
 
 ### Why this pattern works
 
@@ -76,6 +88,8 @@ flowchart LR
 
 **Solution**: Build a rule engine that tests spatial membership and intersection. Users can click/select a geography and get instant eligibility results.
 
+<figure class="diagram-figure" markdown="1">
+
 ```mermaid
 flowchart LR
     accTitle: Spatial eligibility filtering
@@ -87,6 +101,9 @@ flowchart LR
     B --> F[Matching rules & reasons]
     F --> G[Eligibility summary]
 ```
+
+<figcaption>Evaluate a selected geography against rules and reference data, then explain the result.</figcaption>
+</figure>
 
 ### Why this pattern works
 
@@ -101,6 +118,8 @@ flowchart LR
 
 **Solution**: First filter by bounding box or simple attribute rules (fast, coarse). Then run expensive spatial operations (`ST_Difference`, `ST_Intersection`, overlap detection) only on the shortlist.
 
+<figure class="diagram-figure" markdown="1">
+
 ```mermaid
 flowchart LR
     accTitle: Two-stage spatial filtering
@@ -112,6 +131,9 @@ flowchart LR
     F[Soft criteria] --> D
     D --> G[Final filtered set]
 ```
+
+<figcaption>Apply inexpensive filters before running geometric operations on the shortlist.</figcaption>
+</figure>
 
 ### Why this pattern works
 
@@ -126,6 +148,8 @@ flowchart LR
 
 **Solution**: Generate travel-time polygons (isochrones) using real routing or connectivity data. Spatial joins against points-of-interest within the isochrone are more realistic than fixed-distance buffers.
 
+<figure class="diagram-figure" markdown="1">
+
 ```mermaid
 flowchart LR
     accTitle: Isochrone-based proximity analysis
@@ -136,6 +160,9 @@ flowchart LR
     C --> E
     E --> F[Weighted amenity/accessibility score]
 ```
+
+<figcaption>Use a travel-time area and nearby points of interest to assess accessibility.</figcaption>
+</figure>
 
 ### Why this pattern works
 
@@ -150,6 +177,8 @@ flowchart LR
 
 **Solution**: Build a new backend service around your proven database schema and queries. Keep the SQL logic intact; wrap it in a modern API layer. Test both endpoints side-by-side, then switch traffic incrementally.
 
+<figure class="diagram-figure" markdown="1">
+
 ```mermaid
 flowchart LR
     accTitle: Database-driven legacy service migration
@@ -160,6 +189,9 @@ flowchart LR
     C -.-> D
     B --> |same response schema| E[Zero client changes]
 ```
+
+<figcaption>Move clients to a new API while retaining the existing database and response schema.</figcaption>
+</figure>
 
 ### Why this pattern works
 

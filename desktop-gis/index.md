@@ -11,6 +11,8 @@ published: true
 
 Before writing a line of code, desktop GIS tools like [QGIS](https://qgis.org/) and command-line utilities like GDAL/OGR are often the fastest way to sanity-check spatial data.
 
+{% include example_notice.html %}
+
 ## QGIS quickstart
 
 [QGIS](https://qgis.org/) is the open-source industry standard desktop GIS.

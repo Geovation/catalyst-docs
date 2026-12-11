@@ -13,6 +13,8 @@ The Ordnance Survey National Geographic Database (OS NGD) APIs let you query Gre
 
 Access is managed through the [OS Data Hub](https://osdatahub.os.uk/).
 
+{% include example_notice.html %}
+
 ## OS NGD API architecture
 
 There are three main ways to pull NGD data into your project:

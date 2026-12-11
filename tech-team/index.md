@@ -1,6 +1,6 @@
 ---
 title: Working with the tech team
-portal_summary: "Book 30 minutes 1:1 with our developers for architecture advice, data selection, and hands-on guidance."
+portal_summary: "Find out how to work with the tech team, book a clinic, and get support from the Geovation community."
 nav_order: 4
 has_children: false
 published: true
@@ -8,11 +8,19 @@ published: true
 
 # Working with the Geovation tech team
 
-We're here to help you turn ideas into working geospatial software. We're developers and data folks who work alongside founders every day, tackling technical problems and exploring what's possible with location data.
+Find out how to work with our developers and data specialists: what we can help with, what to expect from a clinic or collaboration, and how we handle your confidence.
+
+For practical guidance on data, architecture, and security, see the [startup tech handbook]({{ site.baseurl }}/handbook/).
 
 [Book a 30-minute tech clinic](https://outlook.office.com/book/TechClinics@OrdnanceSurvey.onmicrosoft.com/?ismsaljsauthenabled){: .btn .btn-primary }
 
 ## How we work
+
+### Good faith, confidence, and community
+
+We work with founders in good faith and in confidence. We don't usually sign non-disclosure agreements (NDAs), but we do our best to protect the information you share with us. Let us know if something is particularly sensitive or if you have concerns about sharing it.
+
+Geovation is an open ecosystem, and we can introduce you to other members of the community when that's helpful. We can discuss what you're comfortable sharing before making an introduction.
 
 ### Tech clinics
 

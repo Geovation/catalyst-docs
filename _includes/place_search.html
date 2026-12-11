@@ -1,15 +1,14 @@
 <div class="place-search">
   <form id="place-search-form" hidden>
     <label for="place-query">Find a place in Great Britain</label>
-    <p id="place-search-help">Enter at least 3 letters or numbers, for example Clerkenwell. Searches match the beginning of a name.</p>
+    <p id="place-search-help">Enter at least 3 letters or numbers, for example Clerkenwell. Results update as you type and match the beginning of a name.</p>
     <div class="place-search-controls">
       <input id="place-query" name="query" type="search" minlength="3" required maxlength="100" aria-describedby="place-search-help" autocomplete="off">
-      <button class="btn btn-primary" type="submit">Search places</button>
     </div>
     <p id="place-search-status" role="status" aria-live="polite"></p>
     <ul id="place-search-results" aria-label="Place search results"></ul>
   </form>
-  <p>Search runs in your browser against the public index; no API key or backend required. Your query determines which files are requested from GitHub Pages.</p>
+  <p>This demo searches the public index from your browser without an API key or application backend. Your query determines which files are requested from GitHub Pages. The public index is for experimentation, not permanent production hosting.</p>
   <p><a href="https://geovation.github.io/gb-name-index/harness/" target="_blank" rel="noopener noreferrer">Open the full search harness &nearr;</a></p>
   <p class="place-search-attribution">Contains OS data &copy; Crown copyright and database rights Ordnance Survey 2026 (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a>). <a href="https://overturemaps.org/">Overture Maps Foundation</a>; <a href="https://docs.overturemaps.org/guides/places/">CDLA-Permissive 2.0 and Apache 2.0, depending on source</a>. <a href="https://geovation.github.io/gb-name-index/docs/attribution">Full attribution and data terms</a>.</p>
 </div>
